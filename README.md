@@ -24,7 +24,7 @@ The project begins as an applied machine learning course project and is intended
 
 ## Dataset
 
-The planned initial data source is the [Lending Club Loan Data dataset](https://www.kaggle.com/datasets/wordsforthewise/lending-club), which includes historical records of accepted and rejected loan applications.
+The initial data source is the [Lending Club Loan Data dataset](https://www.kaggle.com/datasets/wordsforthewise/lending-club), which includes historical records of accepted and rejected loan applications.
 
 The initial investigation will focus on accepted loans with observable repayment outcomes, using `accepted_2007_to_2018Q4.csv.gz`. The rejected applications dataset is outside the initial scope because repayment outcomes are not observed for rejected applicants.
 
@@ -32,7 +32,11 @@ The precise target definition, eligible loan statuses, observation window, cohor
 
 The accepted-loan population is subject to selection effects from historical lending decisions. Results on this population will not automatically generalize to all loan applicants.
 
-Raw data will be preserved unchanged and kept outside Git. Dataset provenance, versions, and transformations will be documented as they are established.
+The accepted and rejected loan archives are available locally in `00_data/raw/`. Their source, verified SHA-256 checksums, and verification instructions are documented in the [data README](00_data/README.md). The download date and Kaggle dataset version have not been recorded.
+
+The local `00_data/data_dictionary.csv` is an incomplete reference for field definitions. Coverage must be checked against the actual dataset columns during data preparation; missing definitions and prediction-time availability remain to be verified.
+
+Raw data will be preserved unchanged and kept outside Git. Dataset versions and transformations will be documented as they are established.
 
 ## Research methodology
 
@@ -118,7 +122,7 @@ Further research beyond the course requirements may investigate additional quest
 | Phase | Status |
 | --- | --- |
 | Research planning and repository architecture | In progress |
-| Dataset acquisition and preparation | Not started |
+| Dataset acquisition and preparation | Raw archives available locally; preparation not started |
 | Baseline modeling | Not started |
 | Iterative research and advanced experiments | Not started |
 | Model evaluation and interpretation | Not started |

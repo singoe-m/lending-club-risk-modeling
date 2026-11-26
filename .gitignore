@@ -1,9 +1,9 @@
-# Datasets: retain only the initial directory placeholders.
+# Datasets: retain directory placeholders and data provenance documentation.
 /00_data/*
+!/00_data/README.md
 !/00_data/raw/
 !/00_data/processed/
 /00_data/raw/*
-!/00_data/raw/.gitkeep
 /00_data/processed/*
 !/00_data/processed/.gitkeep
 *.csv
