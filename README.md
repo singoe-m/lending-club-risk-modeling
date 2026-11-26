@@ -74,7 +74,7 @@ Results will be interpreted in the context of the available data, selection bias
 The repository follows a phase-oriented structure. Each research phase may contain its own notebooks, scripts, configurations, results, and documentation as needed.
 
 ```text
-credit-risk-modeling/
+lending-club-risk-modeling/
 ├── 00_data/
 │   ├── raw/                    # Immutable source datasets (not tracked in Git)
 │   └── processed/              # Derived datasets and partitions
@@ -88,7 +88,7 @@ credit-risk-modeling/
 └── .gitignore                   # Version control exclusions
 ```
 
-This is the intended initial layout, not a statement that all listed files and directories already exist. Additional phases and supporting infrastructure will be introduced only when justified by the investigation. The numbering expresses the progression of the research, not a requirement that experimentation be strictly linear.
+This is the initialized repository layout. Additional phases and supporting infrastructure will be introduced only when justified by the investigation. The numbering expresses the progression of the research, not a requirement that experimentation be strictly linear.
 
 ## Reproducibility and research practices
 
