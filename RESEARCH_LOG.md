@@ -111,6 +111,16 @@ research stages and should not be read as Git commit order.
 - **Verification:** Algorithm references and official metric/calibration documentation were checked. All settings, metric priorities, calibration and tuning budgets remain proposals. No classifier experiment has been run.
 - **Next:** Researcher review of partitions, feature availability, treatments and evaluation objectives.
 
+## 2026-11-27 - Existing engineered feature preservation fixed
+
+**Retrospective prototype correction:** The regression and nine-test verification below concern the retired implementation, before the approved active pipelines. This later documentation commit retains that evidence; the fix is already incorporated in the amended shared implementation and its 14-test suite.
+
+- **Type:** Retrospective record of an implementation correction; retired prototype results were unchanged.
+- **Issue:** `FeatureBuilder` omitted an existing `credit_history_months` input when automatic derivation was disabled, creating a mismatch with its advertised output schema.
+- **Evidence:** A new regression test reproduced the failure before the fix. The transformer now omits the generated column only when it will construct that column itself.
+- **Verification:** All nine integrity tests pass. Notebook 04 executes in a fresh kernel and still produces 271 features; the fitted-pipeline artifact remains byte-identical. The implementation hash is updated in the artifact registry to `792e9f3b32fe8bd9863872fb01ca1f2e6bc8f987a91ebb303037a95a227a8f97`.
+- **Scope:** No target, cohort, partition or provisional treatment setting changed. Earlier eight-test records remain historical evidence of the earlier implementation checkpoint.
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.

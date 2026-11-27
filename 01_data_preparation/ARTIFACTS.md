@@ -59,11 +59,11 @@ The following evidence is retained from the retired prototype only. It is not a 
 
 
 - Source: `partitions/train.csv.gz`, SHA-256 `05b43c41195031c423599e7f2d90a5b8a59d80b09602f6158c0079f5ed879600`.
-- Historical implementation version (current source has changed): [`preprocessing.py`](preprocessing.py), SHA-256 `3f35292d17b296071488b8cbb876d1e4ddebfacf9fd3c53855faef818705d1fa`.
+- Historical implementation version (current source has changed): [`preprocessing.py`](preprocessing.py), SHA-256 `792e9f3b32fe8bd9863872fb01ca1f2e6bc8f987a91ebb303037a95a227a8f97`.
 - Historical configuration version (current source has changed): [`preprocessing_config.json`](preprocessing_config.json), SHA-256 `c36ec955bbb2c5a7a9342d7f40c422ff86972903ba704ed40ba19661d0d64d04`.
 - Local fitted object: `preprocessing/preprocessor.joblib`, SHA-256 `d22b037094467ab72d26ef31cc809635a3b13059c9bc7f87b8aa6de9257efe88`.
 - Fit population: 95,902 training loans; 107 raw candidate predictors; 271 sparse transformed features.
-- Eight integrity tests and reload equivalence pass. No classifier has been trained.
+- Nine integrity tests and reload equivalence pass. No classifier has been trained.
 - Treatment status: **provisional; researcher approval pending**. The fitted object is not an approved model or a finalized feature policy.
 
 ## Reviewed active training EDA artifacts
