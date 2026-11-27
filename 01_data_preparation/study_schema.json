@@ -1,0 +1,27 @@
+{
+  "description": "Text-column types observed in the verified Notebook 01 source schema; remaining non-target columns are numeric. CSV does not retain dtypes.",
+  "source_sha256": "c847415b6a58f2357603aec5fce06ba3bfb2012ac67469cbfaff79b6522de335",
+  "text_columns": [
+    "id",
+    "term",
+    "grade",
+    "sub_grade",
+    "emp_title",
+    "emp_length",
+    "home_ownership",
+    "verification_status",
+    "issue_d",
+    "url",
+    "purpose",
+    "title",
+    "zip_code",
+    "addr_state",
+    "earliest_cr_line",
+    "initial_list_status",
+    "application_type",
+    "verification_status_joint",
+    "sec_app_earliest_cr_line",
+    "disbursement_method"
+  ],
+  "target_dtype": "Int8"
+}

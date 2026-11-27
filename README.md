@@ -60,16 +60,41 @@ Open Notebook 01 with the project environment and run it from top to bottom, fro
 
 Export cells are now enabled. For analytical reruns without rewriting local artifacts, comment them first. The initial verified run retained all relevant outputs and did not export data. The revised dictionary and study population were subsequently exported by executing only their respective save cells, in separate steps. Their checksums and verification results are recorded in the data documentation. High-risk audit fields are deliberately absent from the modeling-data export. `id` is a join key and `target` the outcome; neither is a predictor.
 
-## Planned research work
+## Evaluation configurations and next steps
 
-1. Investigate temporal partitions and document a provisional train/validation/test configuration.
-2. Perform predictor EDA exclusively on the provisional training population.
-3. Prepare train-fitted preprocessing with configurable, explicitly provisional defaults.
-4. Establish baseline and model-comparison methodology, including at least five classifiers, calibration and temporal evaluation.
-5. Prepare the partial course submission due December 2, 2026. Expensive model searches await preprocessing review.
+[Notebook 02](01_data_preparation/02_population_partitioning.ipynb) implements and
+verifies the approved configurations below without changing Notebook 01's population:
 
-Final partitions, feature exclusions, imputation, encoding, outlier handling and evaluation choices require researcher review. No predictive performance claims or scientific contributions are asserted at this stage.
+| Configuration | Status | Training | Validation | Test | Population |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `stratified_random` | active | 473,411 | 101,445 | 101,446 | 676,302 |
+| `chronological` | active | 230,706 | 162,570 | 283,026 | 676,302 |
+| `chronological_60_month` | reserved | 20,898 | 12,250 | 22,132 | 55,280 |
+
+The random split uses joint target × term stratification and seed 42. The active
+chronological split trains through 2013, validates on 2014 and tests on 2015;
+validation and test contain only 36-month loans. The reserved 60-month split uses
+2010–2012 / January–June 2013 / July–December 2013 and remains restricted to partition
+construction and verification. All exports are local under
+`00_data/processed/partitions/<configuration>/` with a manifest and hash report.
+
+Only the two active configurations will proceed to training-only EDA and independently fitted preprocessing. Those downstream notebooks are not introduced at this history checkpoint. No new feature-treatment or model decisions are approved.
+
+Reuse preprocessing implementation logic, but never fitted statistics, selected
+hyperparameters, models or held-out findings across configurations. Results reuse
+the same observations and are not statistically independent. Explicit term
+segmentation remains a future modeling experiment. Chronological evaluation is
+retrospective because historical label-availability dates are unknown; it cannot
+establish temporal generalization for later 60-month loans absent from its holdouts.
+
+Model comparison methodology, metrics and tuning remain to be documented
+and reviewed. Deliverable planning and reference material are later tasks. No
+classifier experiments or predictive performance results are available.
 
 ## Limitations
 
 Accepted-loan selection, a single outcome snapshot, incomplete field documentation, unverified snapshot date, historical policy changes, different retained year ranges by term, and two unresolved audit cases limit interpretation. The final schema is not an approved predictor set. Observations are descriptive and do not establish causal effects or generalization to future borrowers.
+
+## Current continuation checkpoint
+
+The three approved partition configurations supersede the original common-term design. Notebook 02 contains the verified assignments and exports. Any existing downstream EDA or fitted preprocessing describes only the retired prototype and must not be reused. See [RESEARCH_LOG.md](RESEARCH_LOG.md) for historical findings and the approved revision.

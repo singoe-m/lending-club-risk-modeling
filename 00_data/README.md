@@ -95,3 +95,74 @@ Get-FileHash -Algorithm SHA256 -LiteralPath @(
     '00_data/raw/rejected_2007_to_2018Q4.csv.gz'
 ) | Format-List Algorithm, Hash, Path
 ```
+
+## Approved evaluation partitions
+
+| Configuration | Status | Training | Validation | Test | Population |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `stratified_random` | active | 473,411 | 101,445 | 101,446 | 676,302 |
+| `chronological` | active | 230,706 | 162,570 | 283,026 | 676,302 |
+| `chronological_60_month` | reserved | 20,898 | 12,250 | 22,132 | 55,280 |
+
+The approved settings are in [`partition_config.json`](../01_data_preparation/partition_config.json).
+The random configuration uses 70/15/15 proportions, joint `target` × `term`
+stratification and seed 42; origination year is not a stratum. It evaluates unseen
+loans within the historical mixture. The active chronological configuration trains
+on 2007–2013, validates on 2014 and tests on 2015. All 55,280 eligible 60-month loans
+are in its training set; validation and test contain exclusively 36-month loans.
+It cannot establish temporal generalization for 60-month loans.
+
+The reserved 60-month configuration trains on 2010–2012, validates on January–June
+2013 and tests on July–December 2013. Only partition generation and integrity
+verification are authorized for it; EDA, preprocessing and modeling are deferred.
+Explicit term segmentation remains a future modeling experiment.
+
+
+## Export layout and verification
+
+```text
+processed/partitions/
+  stratified_random/         Active: full historical population
+  chronological/             Active: later-cohort evaluation
+  chronological_60_month/    Reserved: future within-term investigation
+```
+
+Every configuration contains `train.csv.gz`, `validation.csv.gz`, `test.csv.gz`,
+`partition_manifest.csv.gz` and `partition_report.json`. Partition CSVs retain all
+109 study columns. The manifest retains loan ID, origination month, term, target
+and partition; report summaries and manifests are allocation/audit evidence,
+not inputs for feature or model selection. Files remain ignored by Git.
+
+Notebook 02 executed in a fresh project kernel. Each active configuration accounts
+for all 676,302 eligible loans; the reserved configuration accounts for exactly
+55,280 eligible 60-month loans. Checks verify exhaustive and disjoint assignments,
+both target classes, term composition and chronological bounds. Read-back checks
+compare every stored loan's ID, target, term and origination month against its
+expected assignment and verify the source column order and manifest. Each report
+records the source/configuration hashes, package versions, counts and artifact
+SHA-256 hashes. Stable source row order and fixed gzip timestamps make exports
+reproducible in the pinned environment.
+
+Local partition reports record verified output sizes and hashes. A
+consolidated artifact registry is a later documentation task; loan-level data
+remain outside Git.
+
+## Superseded artifacts and downstream scope
+
+The four old CSVs under `processed/provisional/partitions/` (including the future
+pool) and old manifest/report under `processed/provisional/metadata/` have been
+deleted at the researcher's request. Their prior provenance remains in Git
+history and the research log; a local report snapshot is under ignored `tmp/`.
+
+No downstream EDA or preprocessing notebook is introduced at this history checkpoint. Only the active configurations may proceed to independent training-only analyses after review.
+
+## Interpretation and protocol independence
+
+The configurations reuse observations and are not statistically independent. Keep
+training-only EDA, fitted preprocessing, hyperparameter selection, trained models
+and evaluation separate for each active configuration. Do not use held-out
+observations or findings from one configuration to inform decisions in another.
+Shared implementation logic is permitted. Previous exploratory exposure is
+historical prior information, not prospectively untouched evidence.
+Chronological evaluation remains retrospective because historical label-availability
+dates are unknown; loan-ID disjointness does not imply borrower disjointness.
