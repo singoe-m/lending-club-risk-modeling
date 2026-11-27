@@ -33,6 +33,9 @@ env/
 .env/
 .conda/
 
+# Local editor settings.
+.vscode/
+
 # Credentials and local secrets.
 .env
 .env.*
