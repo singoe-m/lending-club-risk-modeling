@@ -92,6 +92,16 @@ research stages and should not be read as Git commit order.
 - **Checks:** All moved CSV hashes match the independently verified exports. Notebook structure and syntax pass after path changes. A fresh rerun is deferred by the 300 MiB RAM guard and is explicitly marked pending.
 - **Method status:** Partitioning and preprocessing remain provisional. Existing target/cohort decisions are unchanged.
 
+## 2026-11-27 - Organized artifact regeneration verified
+
+**Retrospective prototype record:** The execution below concerns the retired 95,902-loan design and preceded approval of the active configurations. This later documentation commit records that earlier verification; it does not rerun or replace the active pipelines.
+
+- **Type:** Reproducibility finding.
+- **Method:** Rerun Notebooks 02, 03 and 04 sequentially in separate fresh project kernels after directory reorganization. The resource guard initially deferred execution below 300 MiB available RAM; execution proceeded only after memory recovered.
+- **Results:** All three notebooks execute without errors. Every regenerated partition/manifest hash equals the registered version. The fitted preprocessing object is also byte-identical, remains 271 output features, and passes all eight integrity tests.
+- **Interpretation:** The path-only reorganization preserves computational results and deterministic local exports under this pinned environment. This is implementation/reproducibility evidence, not predictive performance or methodological approval.
+- **Resource state:** Execution kernels are closed after each notebook; no user application was closed.
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.
