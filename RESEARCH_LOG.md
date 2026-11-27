@@ -102,6 +102,15 @@ research stages and should not be read as Git commit order.
 - **Interpretation:** The path-only reorganization preserves computational results and deterministic local exports under this pinned environment. This is implementation/reproducibility evidence, not predictive performance or methodological approval.
 - **Resource state:** Execution kernels are closed after each notebook; no user application was closed.
 
+## 2026-11-27 - Experimental protocol proposed
+
+- **Type:** Proposed methodology; researcher approval pending.
+- **Artifact:** `02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md`.
+- **Scope:** Logistic regression, decision tree, random forest, Extra Trees and histogram gradient boosting, with a prevalence-based dummy reference. Proposes average precision/ROC-AUC, probability scoring and calibration inspection, threshold-specific reporting, chronological internal tuning and bounded computation.
+- **Safeguards:** Fit preprocessing inside training folds, preserve test isolation, adapt representation for dense-only estimators, distinguish probability quality from calibration alone, and document the unknown outcome-availability-date limitation.
+- **Verification:** Algorithm references and official metric/calibration documentation were checked. All settings, metric priorities, calibration and tuning budgets remain proposals. No classifier experiment has been run.
+- **Next:** Researcher review of partitions, feature availability, treatments and evaluation objectives.
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.

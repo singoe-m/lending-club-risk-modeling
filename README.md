@@ -113,9 +113,11 @@ segmentation remains a future modeling experiment. Chronological evaluation is
 retrospective because historical label-availability dates are unknown; it cannot
 establish temporal generalization for later 60-month loans absent from its holdouts.
 
-Model comparison methodology, metrics and tuning remain to be documented
-and reviewed. Deliverable planning and reference material are later tasks. No
-classifier experiments or predictive performance results are available.
+The [experimental methodology](02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md)
+contains the approved underwriting ablation and remaining modeling proposals.
+Reference preprocessing is approved, exported and verified; unresolved data
+questions, model-specific alternatives, metrics and tuning design remain for modeling. Deliverable planning and reference material remain later tasks. No
+predictive performance claims are made.
 
 ## Limitations
 
