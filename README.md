@@ -29,7 +29,7 @@ The 99.9% rule is a researcher-selected operational criterion, not a literature-
 | --- | --- |
 | Raw accepted and rejected archives | Available locally, excluded from Git |
 | Original external dictionary (`00_data/data_dictionary.tsv`) | Available locally; incomplete reference |
-| Revised dictionary (`00_data/credit_compass.tsv`) | Pending explicit export |
+| Revised dictionary (`00_data/credit_compass.tsv`) | Exported and verified: 109 field definitions; local only |
 | Study population (`00_data/processed/credit_compass_study.csv.gz`) | Pending explicit export |
 | Audit evidence (`high_risk_df`) | Retained in the Notebook 01 kernel; reproducible by rerunning the notebook |
 
@@ -58,7 +58,7 @@ python -m venv .venv
 
 Open Notebook 01 with the project environment and run it from top to bottom, from the repository root or notebook directory. It progressively filters `accepted_df`; restart the kernel before a clean rerun. Raw archives remain unchanged. The rejected archive is audited in chunks, and accepted-file parser settings limit temporary memory without reducing numerical precision.
 
-Export cells are now enabled. For analytical reruns without rewriting local artifacts, comment them first. The initial verified run retained all relevant outputs and did not export data. High-risk audit fields are deliberately absent from the modeling-data export. `id` is a join key and `target` the outcome; neither is a predictor.
+Export cells are now enabled. For analytical reruns without rewriting local artifacts, comment them first. The initial verified run retained all relevant outputs and did not export data. The revised dictionary was subsequently exported by executing only its save cell; its checksum is recorded in the data documentation. High-risk audit fields are deliberately absent from the modeling-data export. `id` is a join key and `target` the outcome; neither is a predictor.
 
 ## Planned research work
 

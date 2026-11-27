@@ -16,6 +16,16 @@ earlier entries and document revisions, including changes that affect comparabil
 - **Artifact state:** Revised dictionary and study population exports are pending at this checkpoint. Raw files unchanged. No modeling or parameter searches performed.
 - **Next steps:** Export and verify each artifact separately; then investigate provisional temporal partitions, training-only EDA and configurable preprocessing.
 
+## 2026-11-27 - Revised dictionary exported and verified
+
+- **Type:** Data provenance and verification.
+- **Artifact:** `00_data/credit_compass.tsv`; UTF-8 TSV with header; 109 unique definitions, 2 columns, 8,554 bytes.
+- **Method:** Execute only the enabled dictionary-save cell in the verified Notebook 01 kernel. Analytical cell outputs remain unchanged from the sequential run.
+- **Checks:** Field-name uniqueness, trimmed strings, nonempty definitions, corrected joint-verification naming, disbursement entry and excluded high-risk fields passed.
+- **SHA-256:** `af2c453cd67747651b58ac0c1a24f15288686deefadab51c1548240a831fec5d`.
+- **Scope:** Dictionary references source fields, including `loan_status`; the derived `target` definition is in the notebook. Artifact remains local and ignored by Git.
+- **Next:** Execute only the study-population save cell and document its independent verification.
+
 ## Entry template
 
 Copy this template for each future entry and complete only applicable fields.
