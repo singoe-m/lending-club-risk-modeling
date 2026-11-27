@@ -71,7 +71,7 @@ Total: 10:00. Use the recorded notebook figures as source material; export final
 
 ## 4. Related work and reproducibility material
 
-Use [RELATED_WORK.md](RELATED_WORK.md) for verified candidate references and precise claims. Bibliographic entries are in [references.bib](references.bib). The proposed protocol is [EXPERIMENTAL_METHODOLOGY.md](../02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md), and the [artifact registry](../01_data_preparation/ARTIFACTS.md) links the local data by hash.
+Use [RELATED_WORK.md](RELATED_WORK.md) for verified candidate references and precise claims. Bibliographic entries are in [references.bib](references.bib). The proposed protocol is [EXPERIMENTAL_METHODOLOGY.md](../../02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md), and the [artifact registry](../../01_data_preparation/support/ARTIFACTS.md) links the local data by hash.
 
 ## 5. Researcher inputs still required
 

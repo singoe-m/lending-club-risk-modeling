@@ -39,9 +39,11 @@ See [data provenance and artifact documentation](00_data/README.md) and the [res
 
 ```text
 00_data/                  Local raw inputs, dictionaries and processed datasets
-01_data_preparation/      Record audit, target construction and population preparation
+01_data_preparation/      Research notebooks in execution order
+  support/                Companion code, configuration and artifact provenance
 02_baseline_modeling/     Subsequent model comparison and experimentation
-99_deliverables/          Academic deliverables and supporting material
+99_deliverables/          Academic submission milestones
+  01_partial/             Partial report, presentation and notebook preparation
 AGENTS.md                 Commit conventions and scientific traceability
 RESEARCH_LOG.md           Dated decisions, verified findings and open questions
 requirements.txt          Pinned and grouped project dependencies
@@ -116,10 +118,10 @@ establish temporal generalization for later 60-month loans absent from its holdo
 The [experimental methodology](02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md)
 contains the approved underwriting ablation and remaining modeling proposals.
 Reference preprocessing is approved, exported and verified; unresolved data
-questions, model-specific alternatives, metrics and tuning design remain for modeling. The [partial submission plan](99_deliverables/PARTIAL_SUBMISSION_PLAN.md),
-[consolidated-notebook outline](99_deliverables/CONSOLIDATED_NOTEBOOK_OUTLINE.md),
-[related-work notes](99_deliverables/RELATED_WORK.md) and
-[references](99_deliverables/references.bib) support preparation, not a
+questions, model-specific alternatives, metrics and tuning design remain for modeling. The [partial submission plan](99_deliverables/01_partial/PARTIAL_SUBMISSION_PLAN.md),
+[consolidated-notebook outline](99_deliverables/01_partial/CONSOLIDATED_NOTEBOOK_OUTLINE.md),
+[related-work notes](99_deliverables/01_partial/RELATED_WORK.md) and
+[references](99_deliverables/01_partial/references.bib) support preparation, not a
 finished report, deck or assembled submission. No predictive performance claims
 are made.
 
@@ -140,7 +142,7 @@ revision and its effect on comparability.
 
 ## Preprocessing review and checks
 
-`01_data_preparation/preprocessing.py` is the reusable project implementation used
+`01_data_preparation/support/preprocessing.py` is the reusable project implementation used
 by Notebook 04, not a temporary execution helper. Its settings are explicit in
 `preprocessing_config.json`. Defaults include median numeric imputation, an explicit
 missing category, training-selected unscaled indicators, sparse one-hot encoding
@@ -167,6 +169,6 @@ behavior, not predictive performance. Historical fitted outputs under
 No classifier or large transformed matrix is exported. Temporary editing and
 verification helpers remain under ignored `tmp/`.
 
-The [artifact registry](01_data_preparation/ARTIFACTS.md) records source and
-configuration-specific partition and preprocessing hashes. `01_data_preparation/` groups
+The [artifact registry](01_data_preparation/support/ARTIFACTS.md) records source and
+configuration-specific partition and preprocessing hashes. `01_data_preparation/support/` groups
 maintained companion code, configuration and provenance; generated data stay local.

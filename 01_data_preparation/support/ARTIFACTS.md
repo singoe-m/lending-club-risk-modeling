@@ -16,7 +16,7 @@ chronological configurations are active; the 60-month configuration is reserved.
 Notebook 02 passed fresh-kernel execution and read-back verification of all nine
 partition files and three manifests. Both active configurations use the entire
 study population, with no future pool. The reserved configuration uses all 55,280
-eligible 60-month loans. See [data documentation](../00_data/README.md) for bounds,
+eligible 60-month loans. See [data documentation](../../00_data/README.md) for bounds,
 independence restrictions and term-specific limitations.
 
 | Configuration | Status | Training | Validation | Test | Population |
@@ -55,16 +55,21 @@ research log; a report snapshot is retained under ignored `tmp/`. The old
 
 ## Historical preprocessing: not valid for the active configurations
 
-The following evidence is retained from the retired prototype only. It is not a fitted pipeline for the active configurations; no new fit is asserted.
+The following record describes only the retired provisional training population.
+The local fitted object and EDA summaries are retained for traceability, not reused.
+Notebook 03 records reviewed active training EDA. Notebook 04 has now exported
+and independently verified approved pipelines for both active configurations. The historical source hashes below identify the earlier versions
+used for this object, not the current files at the linked source paths.
 
 
-- Source: `partitions/train.csv.gz`, SHA-256 `05b43c41195031c423599e7f2d90a5b8a59d80b09602f6158c0079f5ed879600`.
+- Retired source (deleted): `00_data/processed/provisional/partitions/train.csv.gz`, SHA-256 `05b43c41195031c423599e7f2d90a5b8a59d80b09602f6158c0079f5ed879600`.
 - Historical implementation version (current source has changed): [`preprocessing.py`](preprocessing.py), SHA-256 `792e9f3b32fe8bd9863872fb01ca1f2e6bc8f987a91ebb303037a95a227a8f97`.
 - Historical configuration version (current source has changed): [`preprocessing_config.json`](preprocessing_config.json), SHA-256 `c36ec955bbb2c5a7a9342d7f40c422ff86972903ba704ed40ba19661d0d64d04`.
-- Local fitted object: `preprocessing/preprocessor.joblib`, SHA-256 `d22b037094467ab72d26ef31cc809635a3b13059c9bc7f87b8aa6de9257efe88`.
+- Historical local fitted object: `00_data/processed/provisional/preprocessing/preprocessor.joblib`, SHA-256 `d22b037094467ab72d26ef31cc809635a3b13059c9bc7f87b8aa6de9257efe88`.
 - Fit population: 95,902 training loans; 107 raw candidate predictors; 271 sparse transformed features.
 - Nine integrity tests and reload equivalence pass. No classifier has been trained.
 - Treatment status: **provisional; researcher approval pending**. The fitted object is not an approved model or a finalized feature policy.
+
 
 ## Reviewed active training EDA artifacts
 

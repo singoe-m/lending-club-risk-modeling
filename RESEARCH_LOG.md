@@ -129,6 +129,14 @@ research stages and should not be read as Git commit order.
 - **Status:** These are outlines and supporting material, not a completed rendered report, slide deck or assembled submission notebook. Course rubric, authorship and methodological choices still require researcher input.
 - **Handoff:** All four research notebooks are executed, local artifacts are verified, nine preprocessing tests pass and no classifier search has run. Review partition scope and feature availability before approving treatment/metric choices and conducting model experiments.
 
+## 2026-11-27 - Notebook companion files grouped
+
+- **Type:** Repository organization; no analytical or methodological changes.
+- **Layout:** The five non-notebook companion files from `01_data_preparation/` now reside in `01_data_preparation/support/`: reusable preprocessing code, two configurations, the CSV schema and the artifact registry.
+- **Scope:** This folder contains maintained support files, not only generated outputs. Generated datasets and fitted objects remain in the existing processed-data directories. Earlier log entries retain their historical file locations.
+- **Compatibility:** Notebook imports, file references, tests and current documentation links are updated. File hashes are unchanged; recorded notebook outputs predate this path-only move.
+
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.
@@ -136,12 +144,13 @@ research stages and should not be read as Git commit order.
 - **Active random:** 70/15/15; joint target × term stratification; seed 42; 473,411 / 101,445 / 101,446 loans. Objective: unseen loans within the historical population. Year stratification is not adopted.
 - **Active chronological:** Train 2007–2013 / validate 2014 / test 2015; 230,706 / 162,570 / 283,026 loans. All 55,280 eligible 60-month loans are retained in training; validation/test are 36-month only and cannot establish temporal generalization for 60-month loans.
 - **Reserved chronological 60-month:** Train 2010–2012 / validate January–June 2013 / test July–December 2013; 20,898 / 12,250 / 22,132 loans. Export and verify only; EDA, preprocessing and modeling remain deferred until explicitly requested. No term-segmented models are approved.
-- **Implementation:** Notebook 02 now contains only approved settings, metadata summaries, assignment checks, streamed exports and disk read-back verification. Settings reside in `01_data_preparation/partition_config.json`; each configuration has three CSVs, a manifest and a hash/report file under `00_data/processed/partitions/`.
-- **Verification:** All seven Notebook 02 code cells pass in a fresh kernel. All nine stored partition files retain the 109-column source schema. Every stored loan's ID, class, term and origination month matches its assignment; manifests are exhaustive and disjoint within each configuration. Both classes and chronological boundaries are verified. An independent check reproduces random memberships with seed 42 and confirms stored artifact hashes. Source SHA-256 remains `c847415b6a58f2357603aec5fce06ba3bfb2012ac67469cbfaff79b6522de335`; current output hashes and sizes are registered in `01_data_preparation/ARTIFACTS.md` and local reports.
+- **Implementation:** Notebook 02 now contains only approved settings, metadata summaries, assignment checks, streamed exports and disk read-back verification. Settings reside in `01_data_preparation/support/partition_config.json`; each configuration has three CSVs, a manifest and a hash/report file under `00_data/processed/partitions/`.
+- **Verification:** All seven Notebook 02 code cells pass in a fresh kernel. All nine stored partition files retain the 109-column source schema. Every stored loan's ID, class, term and origination month matches its assignment; manifests are exhaustive and disjoint within each configuration. Both classes and chronological boundaries are verified. An independent check reproduces random memberships with seed 42 and confirms stored artifact hashes. Source SHA-256 remains `c847415b6a58f2357603aec5fce06ba3bfb2012ac67469cbfaff79b6522de335`; current output hashes and sizes are registered in `01_data_preparation/support/ARTIFACTS.md` and local reports.
 - **Retirement:** Deleted the four previous partition CSVs (including the future pool) and old manifest/report at the researcher's request. Retained an ignored local snapshot of the old report; earlier log entries and Git history retain prior provenance. Historical EDA summaries and the fitted preprocessing object remain retained but superseded, not reusable. Previous results are not comparable as results on the new development populations.
 - **Independence and limitations:** Observations overlap between configurations; results are not statistically independent. Do not transfer learned statistics, hyperparameters, trained models or held-out findings across configurations. Prior exploratory exposure is acknowledged. Chronological evaluation remains retrospective because historical outcome-availability dates are unknown; loan-ID disjointness does not establish borrower disjointness.
-- **Scope:** Notebook 01 and any downstream notebooks/code already introduced at this history checkpoint remain unchanged by this partition revision. No new predictor EDA, preprocessing fit or classifier experiment was conducted. Documentation distinguishes the approved partitions from pending treatment/model choices.
+- **Scope:** Notebook 01, Notebook 03, Notebook 04 and reusable preprocessing code are unchanged. No new predictor EDA, preprocessing fit or classifier experiment was conducted. Documentation distinguishes the approved partitions from pending treatment/model choices.
 - **Next:** Researcher review of Notebook 02 before adapting 03 and 04 for separate training-only EDA and independent preprocessing fits on the two active configurations.
+
 
 ## 2026-11-27 - Active training EDA executed and reviewed
 
@@ -156,6 +165,7 @@ research stages and should not be read as Git commit order.
 - **Implementation boundary:** Notebook 04 and existing fitted objects remain unchanged. No new imputation, feature removal, model fit or hyperparameter search was performed. Start with unified unweighted baselines and a prevalence reference; segmentation remains a future experiment. Exact metrics/thresholds/tuning settings remain separate choices.
 - **Limitations:** Configurations reuse observations and are not independent. Do not transfer learned decisions or held-out findings between protocols. Chronological evaluation remains retrospective; its active holdouts cover only 36-month loans. Retain historical prototype records as historical, not active results.
 - **Next:** Implement the approved EDA policy and follow-up checks in independent active Notebook 04 workflows as a separate task. Keep the reserved configuration deferred.
+
 
 ## 2026-11-27 - Notebook 04 finalized and verified in memory
 
@@ -180,7 +190,7 @@ research stages and should not be read as Git commit order.
 - **Preservation:** Backed up all eight superseded active files under ignored `tmp/preprocessing-export-regeneration/superseded/`; their checksums and inspection evidence remain under `tmp/preprocessing-export-review/`. The 45 pre-existing study, partition, EDA and provisional artifacts remain unchanged.
 - **Execution:** Under explicit researcher authorization, executed all 11 Notebook 04 code cells sequentially in a fresh project kernel, including the export cell. All 14 regression tests passed. Export reports now accurately identify persisted artifacts; the source configuration identifies approved export settings.
 - **Outputs:** Saved one independent fitted pipeline, feature-name CSV, exclusion ledger and JSON report per active configuration. Random: 473,411 training rows and 246 features. Chronological: 230,706 training rows and 242 features. Both have 53 fit-selected numerical missingness indicators, enabled credit-history/FICO midpoint engineering and ZIP exclusion. No transformed loan-level dataset or classifier was exported.
-- **Independent verification:** Reloaded both pipelines, compared feature names and approved settings, verified source/configuration/implementation/EDA hashes, transformed 1,000 training rows per protocol and exercised missing/unseen probes. Sparse values are finite; source frames and fitted medians, scales and category vocabularies remain unchanged. Fresh notebook execution additionally checked every training row. Exact artifact sizes and SHA-256 hashes are registered in `01_data_preparation/ARTIFACTS.md`.
+- **Independent verification:** Reloaded both pipelines, compared feature names and approved settings, verified source/configuration/implementation/EDA hashes, transformed 1,000 training rows per protocol and exercised missing/unseen probes. Sparse values are finite; source frames and fitted medians, scales and category vocabularies remain unchanged. Fresh notebook execution additionally checked every training row. Exact artifact sizes and SHA-256 hashes are registered in `01_data_preparation/support/ARTIFACTS.md`.
 - **Boundaries:** No population, target, partition, EDA or methodological choices changed. No held-out or reserved population was analyzed. Outer-training-selected schema limitations and internal-fold refitting requirements remain. Notebook export code is enabled; disable persistence before reruns intended to preserve artifacts. No push is authorized.
 
 ## Entry template

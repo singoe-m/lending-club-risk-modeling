@@ -12,7 +12,7 @@ import pandas as pd
 from scipy import sparse
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / '01_data_preparation'))
+sys.path.insert(0, str(ROOT / '01_data_preparation/support'))
 from preprocessing import FeatureBuilder, PreprocessingConfig, build_preprocessor
 
 

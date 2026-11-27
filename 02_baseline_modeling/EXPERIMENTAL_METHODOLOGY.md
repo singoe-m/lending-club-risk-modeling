@@ -18,7 +18,7 @@ The unchanged study population contains 676,302 labeled loans. Notebook 02 now i
 | `chronological` | active | 230,706 | 162,570 | 283,026 | 676,302 |
 | `chronological_60_month` | reserved | 20,898 | 12,250 | 22,132 | 55,280 |
 
-The approved settings are in [`partition_config.json`](../01_data_preparation/partition_config.json).
+The approved settings are in [`partition_config.json`](../01_data_preparation/support/partition_config.json).
 The random configuration uses 70/15/15 proportions, joint `target` × `term`
 stratification and seed 42; origination year is not a stratum. It evaluates unseen
 loans within the historical mixture. The active chronological configuration trains

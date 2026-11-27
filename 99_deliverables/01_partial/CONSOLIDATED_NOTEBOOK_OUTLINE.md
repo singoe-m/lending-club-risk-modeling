@@ -24,7 +24,7 @@ Status: assembly plan and evidence map. Notebook 02 now records approved partiti
 | Final population | Notebook 01, sections 9-10 | Attrition and final scope; IDs/outcomes outside predictors |
 | Evaluation configurations | `02_population_partitioning.ipynb` | Approved settings, configuration-specific coverage, reserved status and manifest verification |
 | Predictor EDA | `03_training_population_eda.ipynb` | Configuration-specific training evidence, approved decisions and planned underwriting ablation |
-| Preprocessing | `04_feature_preprocessing.ipynb`, `01_data_preparation/preprocessing.py` | Independent training-only fits, approved engineering, fourteen tests, disabled artifact exports |
+| Preprocessing | `04_feature_preprocessing.ipynb`, `01_data_preparation/support/preprocessing.py` | Independent training-only fits, approved engineering, fourteen tests, disabled artifact exports |
 | Protocol | `02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md` | Proposal status, five algorithms, no invented results |
 
 ## Assembly rules

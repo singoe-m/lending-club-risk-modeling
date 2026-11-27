@@ -104,7 +104,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath @(
 | `chronological` | active | 230,706 | 162,570 | 283,026 | 676,302 |
 | `chronological_60_month` | reserved | 20,898 | 12,250 | 22,132 | 55,280 |
 
-The approved settings are in [`partition_config.json`](../01_data_preparation/partition_config.json).
+The approved settings are in [`partition_config.json`](../01_data_preparation/support/partition_config.json).
 The random configuration uses 70/15/15 proportions, joint `target` × `term`
 stratification and seed 42; origination year is not a stratum. It evaluates unseen
 loans within the historical mixture. The active chronological configuration trains
@@ -143,7 +143,7 @@ records the source/configuration hashes, package versions, counts and artifact
 SHA-256 hashes. Stable source row order and fixed gzip timestamps make exports
 reproducible in the pinned environment.
 
-The [artifact registry](../01_data_preparation/ARTIFACTS.md) records the
+The [artifact registry](../01_data_preparation/support/ARTIFACTS.md) records the
 verified output sizes and hashes without versioning loan-level data.
 
 ## Superseded artifacts and downstream scope
@@ -225,7 +225,7 @@ Each `processed/preprocessing/<configuration>/` directory contains
 `preprocessing_report.json`. These are fitted transformations and audit metadata,
 not classifiers or transformed loan-level datasets. Keep all eight files outside
 Git. Reports identify training-source, implementation, configuration and EDA hashes;
-the [artifact registry](../01_data_preparation/ARTIFACTS.md) records exact
+the [artifact registry](../01_data_preparation/support/ARTIFACTS.md) records exact
 file sizes and hashes.
 
 Both saved pipelines derive credit-history duration and the FICO interval midpoint,
