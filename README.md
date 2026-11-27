@@ -172,3 +172,12 @@ verification helpers remain under ignored `tmp/`.
 The [artifact registry](01_data_preparation/support/ARTIFACTS.md) records source and
 configuration-specific partition and preprocessing hashes. `01_data_preparation/support/` groups
 maintained companion code, configuration and provenance; generated data stay local.
+
+## AI assistance
+
+OpenAI Codex assisted with research brainstorming, code syntax checks,
+commit organization, and refinement of syntax, clarity and research tone
+in notebook Markdown cells. AI also prepared the consolidated partial-delivery
+notebook from the full investigation, as disclosed within that notebook.
+Marcelo Poggi reviews and approves methodological decisions and remains
+responsible for the interpretation and validation of the work.
