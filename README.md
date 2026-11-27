@@ -181,3 +181,8 @@ in notebook Markdown cells. AI also prepared the consolidated partial-delivery
 notebook from the full investigation, as disclosed within that notebook.
 Marcelo Poggi reviews and approves methodological decisions and remains
 responsible for the interpretation and validation of the work.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). Third-party datasets
+retain their original licensing terms.
