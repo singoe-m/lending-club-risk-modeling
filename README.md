@@ -92,8 +92,12 @@ Configuration-specific evidence is local under
 `feature_treatments_selected: true`, meaning approved selections, not applied
 transformations or a complete per-column policy. Notebook 03 records the detailed
 exclusions and follow-up checks. No training rows or feature values were changed.
-Notebook 04 is the next implementation task; it has not been introduced at this history checkpoint.
-No active preprocessing pipeline or classifier has been fitted.
+[Notebook 04](01_data_preparation/04_feature_preprocessing.ipynb) now implements
+reviewed independent active preprocessing and has passed fresh-kernel in-memory
+verification: 246 random-protocol features and 242 chronological-protocol features.
+Credit-history duration and FICO interval midpoints are enabled; ZIP codes are
+excluded while state is retained. All 14 regression tests pass. No updated fitted
+artifact or transformed dataset has been exported, and no classifier is trained.
 
 Retain `grade`, `sub_grade` and `int_rate`: they were available at origination and
 are not target leakage under the investor-oriented scenario. Modeling will compare
@@ -114,7 +118,7 @@ classifier experiments or predictive performance results are available.
 
 ## Limitations
 
-Accepted-loan selection, a single outcome snapshot, incomplete field documentation, unverified snapshot date, historical policy changes, different retained year ranges by term, and two unresolved audit cases limit interpretation. The final schema is not an approved predictor set. Observations are descriptive and do not establish causal effects or generalization to future borrowers.
+Accepted-loan selection, a single outcome snapshot, incomplete field documentation, unverified snapshot date, historical policy changes, different retained year ranges by term, and two unresolved audit cases limit interpretation. The 109-column study export is not itself the model predictor matrix. Observations are descriptive and do not establish causal effects or generalization to future borrowers.
 
 ## Current continuation checkpoint
 
@@ -122,7 +126,38 @@ The revised dictionary and 676,302-loan study population remain unchanged. The
 three approved partition configurations have been generated and verified. Old
 partition files and the future pool have been removed. Historical EDA and fitted
 preprocessing remain retained but superseded. Notebook 03 now records reviewed
-EDA for both active training populations. Implement the approved policy in
-Notebook 04 as the next separate task. See the [research log](RESEARCH_LOG.md) for the methodological
+EDA for both active training populations. Notebook 04 now records the finalized in-memory verification. Artifact generation
+and independent export verification remain deferred pending explicit authorization. See the [research log](RESEARCH_LOG.md) for the methodological
 revision and its effect on comparability.
 
+## Preprocessing review and checks
+
+`01_data_preparation/preprocessing.py` is the reusable project implementation used
+by Notebook 04, not a temporary execution helper. Its settings are explicit in
+`preprocessing_config.json`. Defaults include median numeric imputation, an explicit
+missing category, training-selected unscaled indicators, sparse one-hot encoding
+and uncentered numerical scaling; clipping and frequency grouping are disabled.
+Credit-history duration and FICO interval midpoint are enabled. ZIP codes are
+excluded and state is retained. Notebook 03 now records approved exclusions and required investigations;
+the approved reference settings and engineering are now verified in memory for
+both active configurations. Alternative estimator-specific representations remain
+modeling questions. Existing fitted objects and their recorded hashes refer to
+prior exports and are not updated by this verification.
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+
+Fourteen tests cover training-only statistics, unseen categories, empty fields,
+stable schemas, source nonmutation, leakage-field rejection, optional clipping,
+combined date/FICO derivations and in-memory serialization. Notebook 04 additionally
+verifies every transformed training row. These checks establish implementation
+behavior, not predictive performance. Historical fitted outputs under
+`00_data/processed/provisional/preprocessing/` are retained but must not be reused.
+No classifier or large transformed matrix is exported. Temporary editing and
+verification helpers remain under ignored `tmp/`.
+
+Source and configuration-specific partition hashes are recorded in
+the local partition reports; a consolidated registry remains to be added. `01_data_preparation/` groups
+maintained companion code, configuration and provenance; generated data stay local.

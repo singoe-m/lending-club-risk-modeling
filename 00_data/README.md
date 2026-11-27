@@ -154,9 +154,14 @@ pool) and old manifest/report under `processed/provisional/metadata/` have been
 deleted at the researcher's request. Their prior provenance remains in Git
 history and the research log; a local report snapshot is under ignored `tmp/`.
 
-The retired 95,902-loan prototype EDA is historical and must not be reused as evidence for the active configurations. These historical files are retained; they are not current evidence
+Existing `processed/provisional/training_eda/` and `preprocessing/` files are
+historical outputs from the retired 95,902-loan training design. The previous
+271-feature fitted object and its statistics must not be reused with the new
+partitions. These historical files are retained; they are not current evidence
 for either active configuration. Notebook 03 now records completed and reviewed
-training-only EDA for the two active configurations. Notebook 04 has not yet been introduced at this checkpoint; independent active preprocessing is the next implementation task. No classifiers
+training-only EDA for the two active configurations. Notebook 04 now verifies approved active preprocessing in memory. No updated
+fitted artifacts or transformed datasets have been exported, and existing
+on-disk objects may not match its current source configuration. No classifiers
 have been trained.
 
 ## Reviewed active training EDA
@@ -202,3 +207,19 @@ Shared implementation logic is permitted. Previous exploratory exposure is
 historical prior information, not prospectively untouched evidence.
 Chronological evaluation remains retrospective because historical label-availability
 dates are unknown; loan-ID disjointness does not imply borrower disjointness.
+
+
+## Current preprocessing implementation: no new artifacts
+
+Notebook 04's approved source now derives credit-history duration and the FICO
+interval midpoint, removes their raw source fields from predictors, and excludes
+ZIP codes while retaining state. The reference settings passed fresh-kernel
+in-memory verification for both active protocols; all 14 regression tests pass.
+
+This is a source/verification update, not an export. Existing processed datasets,
+fitted objects, feature-name files, manifests and reports remain unchanged.
+Their recorded provenance describes their original exports and may not match the
+current implementation/configuration. No artifact registry entry has been replaced
+with results from unperformed exports. Export commands remain disabled until
+separately authorized; the notebook outputs and research log describe the current
+in-memory results.
