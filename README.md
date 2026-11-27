@@ -78,7 +78,28 @@ validation and test contain only 36-month loans. The reserved 60-month split use
 construction and verification. All exports are local under
 `00_data/processed/partitions/<configuration>/` with a manifest and hash report.
 
-Only the two active configurations will proceed to training-only EDA and independently fitted preprocessing. Those downstream notebooks are not introduced at this history checkpoint. No new feature-treatment or model decisions are approved.
+[Notebook 03](01_data_preparation/03_training_population_eda.ipynb) completed
+training-only EDA separately for both active configurations: all 37 code cells
+passed, and observations and decisions have been reviewed and approved.
+
+| Active training population | Loans | Fully Paid | Charged Off | Charge-off share | Entirely missing fields |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stratified random | 473,411 | 403,029 | 70,382 | 14.87% | 12 |
+| Chronological | 230,706 | 194,607 | 36,099 | 15.65% | 29 |
+
+Configuration-specific evidence is local under
+`00_data/processed/training_eda/<configuration>/`. The two EDA reports record
+`feature_treatments_selected: true`, meaning approved selections, not applied
+transformations or a complete per-column policy. Notebook 03 records the detailed
+exclusions and follow-up checks. No training rows or feature values were changed.
+Notebook 04 is the next implementation task; it has not been introduced at this history checkpoint.
+No active preprocessing pipeline or classifier has been fitted.
+
+Retain `grade`, `sub_grade` and `int_rate`: they were available at origination and
+are not target leakage under the investor-oriented scenario. Modeling will compare
+underwriting-only, borrower/loan characteristics excluding underwriting outputs
+and direct derivatives such as `installment`, and all eligible predictors under
+both active protocols. No ablation results are available.
 
 Reuse preprocessing implementation logic, but never fitted statistics, selected
 hyperparameters, models or held-out findings across configurations. Results reuse
@@ -97,4 +118,11 @@ Accepted-loan selection, a single outcome snapshot, incomplete field documentati
 
 ## Current continuation checkpoint
 
-The three approved partition configurations supersede the original common-term design. Notebook 02 contains the verified assignments and exports. Any existing downstream EDA or fitted preprocessing describes only the retired prototype and must not be reused. See [RESEARCH_LOG.md](RESEARCH_LOG.md) for historical findings and the approved revision.
+The revised dictionary and 676,302-loan study population remain unchanged. The
+three approved partition configurations have been generated and verified. Old
+partition files and the future pool have been removed. Historical EDA and fitted
+preprocessing remain retained but superseded. Notebook 03 now records reviewed
+EDA for both active training populations. Implement the approved policy in
+Notebook 04 as the next separate task. See the [research log](RESEARCH_LOG.md) for the methodological
+revision and its effect on comparability.
+

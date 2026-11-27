@@ -154,7 +154,43 @@ pool) and old manifest/report under `processed/provisional/metadata/` have been
 deleted at the researcher's request. Their prior provenance remains in Git
 history and the research log; a local report snapshot is under ignored `tmp/`.
 
-No downstream EDA or preprocessing notebook is introduced at this history checkpoint. Only the active configurations may proceed to independent training-only analyses after review.
+The retired 95,902-loan prototype EDA is historical and must not be reused as evidence for the active configurations. These historical files are retained; they are not current evidence
+for either active configuration. Notebook 03 now records completed and reviewed
+training-only EDA for the two active configurations. Notebook 04 has not yet been introduced at this checkpoint; independent active preprocessing is the next implementation task. No classifiers
+have been trained.
+
+## Reviewed active training EDA
+
+| Active training population | Loans | Fully Paid | Charged Off | Charge-off share | Entirely missing fields |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stratified random | 473,411 | 403,029 | 70,382 | 14.87% | 12 |
+| Chronological | 230,706 | 194,607 | 36,099 | 15.65% | 29 |
+
+Notebook 03 executed all 37 code cells in a fresh project kernel. Training source
+hashes and counts passed checks; no validation/test feature CSVs or reserved
+configuration population were analyzed. The observations, interpretations and
+decisions were approved after execution. Approval flags were then updated in the
+notebook export code and saved reports without recomputing EDA statistics.
+
+Each `processed/training_eda/<configuration>/` directory contains ten summary
+CSVs: `missingness`, `availability_by_year`, `numeric_summary`, `plausibility`,
+`categorical_summary`, `low_variation`, `correlation_pairs`, `target_associations`,
+`categorical_associations` and `class_summary`; plus `eda_report.json`. Reports
+identify the training source/hash, shape, field availability, class counts,
+sampling seed and package versions. No loan-level or transformed dataset is saved.
+
+`feature_treatments_selected: true` records approved selections, not their
+implementation and not a per-column exclusion flag. The detailed policy is in
+Notebook 03. It excludes each configuration's entirely missing and fully observed
+constant fields and raw URL/free-text predictors; unresolved availability,
+missingness semantics, redundancy and extreme values require their approved
+follow-up checks. No feature was removed or imputed in the EDA artifacts.
+
+The three underwriting outputs remain eligible at origination. Their planned
+modeling ablation compares underwriting-only, eligible borrower/loan fields
+without underwriting outputs or direct derivatives such as `installment`, and
+all eligible predictors. It has not been run. The reserved 60-month configuration
+remains outside EDA, preprocessing and modeling.
 
 ## Interpretation and protocol independence
 

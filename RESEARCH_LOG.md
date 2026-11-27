@@ -59,6 +59,17 @@ research stages and should not be read as Git commit order.
 - **Limitations:** Common-term evaluation uses only 2013; later 36-month loans remain unused. Outcome-availability dates are unknown, so origination chronology is not a verified deployment-time simulation.
 - **Next:** Training-only predictor EDA; final partition choice awaits researcher review.
 
+## 2026-11-27 - Predictor EDA on provisional training population
+
+**Historical prototype:** This entry describes the retired training population. The reviewed active-configuration EDA is recorded separately below.
+
+- **Type:** Descriptive analysis; no approved feature-treatment decisions.
+- **Population:** Verified `train.csv.gz`, 95,902 loans, 80,827 class 0 and 15,075 class 1. The artifact hash is checked before loading; no validation/test feature data are read.
+- **Coverage:** 88 numerical and 19 string predictors before treatment. Twenty-nine fields are entirely missing; three have one observed value. Missingness differs by training cohort. Cardinality, tails, plausibility flags, exact duplicates, correlations and target associations are documented.
+- **Findings:** No equal nonconstant columns detected. The sampled FICO bounds have correlation 1.00 and loan/funded amounts approximately 0.99. Training interest-rate correlation with target is approximately +0.20 and FICO approximately -0.13; these are descriptive associations, not causal or validated predictive findings.
+- **Verification:** Notebook 03 executes in a fresh kernel. Correlations use a fixed training-only sample of 20,000 (seed 42); summary tables are local and ignored. Graph labels were visually reviewed and adjusted for legibility.
+- **Pending:** Confirm partitions and predictor availability, then review exclusions, imputation, indicators, encoding, scaling, outliers and derived features.
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.
@@ -72,6 +83,20 @@ research stages and should not be read as Git commit order.
 - **Independence and limitations:** Observations overlap between configurations; results are not statistically independent. Do not transfer learned statistics, hyperparameters, trained models or held-out findings across configurations. Prior exploratory exposure is acknowledged. Chronological evaluation remains retrospective because historical outcome-availability dates are unknown; loan-ID disjointness does not establish borrower disjointness.
 - **Scope:** Notebook 01 and any downstream notebooks/code already introduced at this history checkpoint remain unchanged by this partition revision. No new predictor EDA, preprocessing fit or classifier experiment was conducted. Documentation distinguishes the approved partitions from pending treatment/model choices.
 - **Next:** Researcher review of Notebook 02 before adapting 03 and 04 for separate training-only EDA and independent preprocessing fits on the two active configurations.
+
+## 2026-11-27 - Active training EDA executed and reviewed
+
+- **Type:** Descriptive findings, approved EDA decisions and artifact provenance.
+- **Scope:** Notebook 03 analyzes only random training (473,411 loans) and chronological training (230,706). Notebook 01, Notebook 02, target, cohorts and all partition assignments are unchanged. Reserved 60-month data and validation/test predictors are not analyzed.
+- **Execution:** All 37 code cells completed sequentially in a fresh project kernel, with no cell error/warning outputs. Four figures were visually reviewed. Source hashes, shapes and target totals match the active partition reports. Ten compact summary CSVs and one provenance report per active configuration were generated locally; no transformed modeling dataset was exported.
+- **Findings:** Random training is 14.87% charged off, with 12 entirely missing and 73 partially missing fields. Chronological training is 15.65% charged off, with 29 entirely missing and 56 partially missing fields. Availability varies by origination year. No exactly equal nonconstant pair is found. Numerical extremes remain unresolved; correlations and target associations are descriptive rather than causal or validated predictive effects.
+- **Approved decisions:** Preserve population/labels; exclude configuration-specific entirely missing and fully observed constant fields, URLs and raw job/loan titles from initial predictors. Keep rare events without blanket percentage/IQR/correlation rules; leave clipping disabled until justified. Resolve missing-value meanings, sparse-field availability, extreme values, funding availability and FICO redundancy before implementing affected treatments. Evaluate estimator-specific missing handling and transformations within training. These approvals include investigations, not invented resolutions or fully specified treatment settings.
+- **Underwriting and leakage:** Retain grade, sub_grade and int_rate under the investor-oriented scenario: they were available at origination and are not target leakage. Their associations do not establish other features' incremental value.
+- **Approved modeling ablation:** Compare underwriting outputs only; eligible borrower/loan characteristics excluding underwriting outputs and direct derivatives such as installment; and all eligible predictors. Run independently under both active protocols with fixed row assignments and comparable selection procedures, fitting/tuning each arm independently. No ablation or classifier experiment has been run.
+- **Artifact status:** Local evidence is under `00_data/processed/training_eda/<configuration>/`. After review, `feature_treatments_selected` was set to true in the notebook export code and both saved reports without recomputing statistics. It records approved selections, not applied exclusions or a per-column selection map. Current report hashes are in the artifact registry.
+- **Implementation boundary:** Notebook 04 is not introduced at this checkpoint; no active preprocessing is implemented. No new imputation, feature removal, model fit or hyperparameter search was performed. Start with unified unweighted baselines and a prevalence reference; segmentation remains a future experiment. Exact metrics/thresholds/tuning settings remain separate choices.
+- **Limitations:** Configurations reuse observations and are not independent. Do not transfer learned decisions or held-out findings between protocols. Chronological evaluation remains retrospective; its active holdouts cover only 36-month loans. Retain historical prototype records as historical, not active results.
+- **Next:** Implement the approved EDA policy and follow-up checks in independent active Notebook 04 workflows as a separate task. Keep the reserved configuration deferred.
 
 ## Entry template
 
