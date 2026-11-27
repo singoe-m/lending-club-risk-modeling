@@ -5,7 +5,6 @@
 !/00_data/processed/
 /00_data/raw/*
 /00_data/processed/*
-!/00_data/processed/.gitkeep
 *.csv
 *.csv.gz
 *.tsv
