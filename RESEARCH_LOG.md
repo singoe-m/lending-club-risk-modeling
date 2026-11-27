@@ -26,6 +26,17 @@ earlier entries and document revisions, including changes that affect comparabil
 - **Scope:** Dictionary references source fields, including `loan_status`; the derived `target` definition is in the notebook. Artifact remains local and ignored by Git.
 - **Next:** Execute only the study-population save cell and document its independent verification.
 
+## 2026-11-27 - Study population exported and verified
+
+- **Type:** Data provenance and verification.
+- **Artifact:** `00_data/processed/credit_compass_study.csv.gz`; 676,302 x 109; 79,911,048 bytes; ignored by Git.
+- **Method:** Execute only the dataset-save cell after the dictionary documentation commit. Preserve the notebook's reviewed sequential-run output snapshot; record export execution here separately.
+- **Checks:** Chunked verification confirms 676,302 unique IDs; class counts 575,756 / 100,546; no missing target labels; term counts 621,022 / 55,280; correct eligible cohort bounds; no status or high-risk fields.
+- **SHA-256:** `c847415b6a58f2357603aec5fce06ba3bfb2012ac67469cbfaff79b6522de335` (compressed bytes).
+- **Import note:** CSV loses dtype metadata; specify string IDs/text columns to avoid chunk-dependent inference. A deprecated float-precision option used in verification is unnecessary for future loaders.
+- **Limitations:** The study population is selected and historical. Different term-specific origination bounds and unresolved audit cases remain documented. Hashes may differ after equivalent gzip exports because of timestamps.
+- **Next:** Release the large Notebook 01 kernel; investigate temporal partitions and implement an explicitly provisional configuration, then train-only EDA and preprocessing.
+
 ## Entry template
 
 Copy this template for each future entry and complete only applicable fields.
