@@ -1,4 +1,4 @@
-# Raw Data Provenance and Checksums
+# Data Provenance and Local Artifacts
 
 ## Source
 
@@ -7,7 +7,7 @@ published on Kaggle by `wordsforthewise`.
 
 | Local file | Contents | Project scope |
 | --- | --- | --- |
-| `accepted_2007_to_2018Q4.csv.gz` | Historical accepted loan records | Planned initial research dataset |
+| `accepted_2007_to_2018Q4.csv.gz` | Historical accepted loan records | Source of the verified initial study population |
 | `rejected_2007_to_2018Q4.csv.gz` | Historical rejected application records | Outside the initial modeling scope because repayment outcomes are not observed |
 
 The download date and Kaggle dataset version have not been recorded. The checksums
@@ -16,16 +16,24 @@ Preserve these source files unchanged and keep them outside Git.
 
 ## Data Dictionary
 
-The local `data_dictionary.csv` provides field names and descriptions, but it is
-incomplete. Use it as a supporting reference rather than a complete schema for the
-accepted and rejected loan files. Its coverage has not yet been systematically
-checked against the actual dataset columns.
+The original local reference is `data_dictionary.tsv`, a headerless TSV containing
+141 field-description pairs. It is incomplete and remains unchanged outside Git.
+Notebook 01 audits its structure, coverage and descriptions, corrects the joint
+verification field name and reversed secondary-applicant FICO descriptions, and
+adds `disbursement_method`. Definition coverage does not establish prediction-time
+availability.
 
-During data preparation, identify undocumented columns, verify field definitions
-and prediction-time availability, and record unresolved definitions explicitly.
-Do not infer missing definitions or assume that inclusion in the dictionary makes
-a field suitable for modeling. The dictionary remains outside Git alongside the
-local data files.
+## Verified preparation and pending exports
+
+Notebook 01 completed 88 code cells sequentially in a fresh kernel on November 27,
+2026, with exports disabled and no execution errors. Its selected study population
+contains 676,302 loans and 109 columns, including `id` and `target`. Export commands
+were enabled after verification, but the revised dictionary and study CSV have not
+yet been generated in this checkpoint. Subsequent entries record their creation
+and checksums.
+
+Raw and processed datasets and dictionaries are excluded from Git. Only notebooks,
+code and provenance documentation are version controlled.
 
 ## SHA-256 Checksums
 

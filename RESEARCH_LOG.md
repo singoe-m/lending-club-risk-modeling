@@ -4,7 +4,17 @@ Record dated entries as research proceeds. Distinguish proposed hypotheses,
 methodological decisions, observed findings, and supported conclusions. Preserve
 earlier entries and document revisions, including changes that affect comparability.
 
-No research entries have been recorded yet.
+## 2026-11-27 - Initial population and target verified
+
+- **Type:** Methodological decision and descriptive finding.
+- **Question:** Define a reproducible accepted-loan population and charge-off proxy using a static LendingClub snapshot.
+- **Decisions:** Normalize credit-policy-prefixed terminal outcomes; Fully Paid = 0, Charged Off = 1; leave other statuses unlabeled during cohort inspection. Require label coverage strictly above 99.9% by origination year and term, then remove remaining missing targets. Preserve high-risk fields separately by `id`; exclude them from predictors.
+- **Verification:** Notebook 01 completed sequentially in a fresh Python 3.13.3 kernel, Pandas 3.1.1 and Matplotlib 3.11.2. All 88 code cells passed, including target and cohort assertions. Exports were disabled during the run, then enabled for separately authorized export steps. The rejected archive was streamed; accepted parsing retained full numerical precision.
+- **Findings:** 33 anomalous records removed. Final labeled population: 676,302 x 109; 575,756 class 0 and 100,546 class 1. Retention is 29.92% of the 2,260,668-record baseline. Eligible terms cover different years. Principal discrepancies in 1,916 fully paid loans are small; two charged-off loans remain unexplained and retain their labels.
+- **Limitations:** Selected historical accepted loans, static outcomes without a verified snapshot date, incomplete predictor-availability review, policy changes and term/year selection effects. The coverage threshold is a study-specific decision, not proof of unbiased outcome observation.
+- **Sources:** SEC September 2010 Form 10-Q; Cohen et al. (2018), DOI 10.1089/big.2018.0092; Li et al. (2023), DOI 10.1016/j.ejor.2022.08.013. Details and references are in Notebook 01.
+- **Artifact state:** Revised dictionary and study population exports are pending at this checkpoint. Raw files unchanged. No modeling or parameter searches performed.
+- **Next steps:** Export and verify each artifact separately; then investigate provisional temporal partitions, training-only EDA and configurable preprocessing.
 
 ## Entry template
 

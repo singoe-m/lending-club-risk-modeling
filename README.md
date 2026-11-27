@@ -1,131 +1,75 @@
-# Lending Club Credit Risk Modeling
+# LendingClub Credit Risk Research
 
-An exploratory machine learning research project on credit default prediction, using historical Lending Club loan data as its initial empirical setting.
+An applied machine learning research project on eventual loan charge-off using historical LendingClub accepted loans. The initial notebook establishes the population and target; predictive modeling has not been conducted.
 
-> **Project status:** Planning and initialization. Data preparation, model training, experimentation, and evaluation have not yet been completed. The methodology and research directions below describe intended work, not established findings.
+## Research question and scope
 
-## Overview
+Can information available at origination distinguish loans that will eventually be charged off from loans that will be fully paid, within LendingClub's accepted-loan population?
 
-Credit risk assessment involves estimating the likelihood that a borrower will fail to meet their repayment obligations. Machine learning offers a way to investigate how borrower, loan, and credit history characteristics can be used to estimate that risk.
+Individual loans are the unit of analysis. Charge-off is an operational default proxy, not a reconstructed 90-day delinquency event or a fixed-horizon probability. Rejected applications have no observed repayment outcomes and remain outside the modeling scope.
 
-This project aims to develop and evaluate models for binary credit default prediction, with an emphasis on predictive discrimination, calibration, temporal generalization, stability, and interpretability. Rather than pursuing a single performance metric, the research will examine the trade-offs between these properties and their implications for credit risk decision-making.
+## Verified initial investigation
 
-The project begins as an applied machine learning course project and is intended to evolve into a broader research investigation. Any scientific contribution or publication objective will be refined in response to the evidence obtained during experimentation.
+[Notebook 01](01_data_preparation/01_initial_eda.ipynb) was executed sequentially in a fresh kernel on November 27, 2026, with exports disabled. All 88 code cells completed without errors. The export cells were enabled afterward and their execution is tracked separately below.
 
-## Research objectives
+- Remove 33 aggregate/non-loan records and the entirely missing `member_id` column.
+- Correct dictionary names and descriptions, inspect undocumented fields, and separate high-risk fields into an ID-keyed audit DataFrame.
+- Normalize historical credit-policy-prefixed terminal statuses; assign Fully Paid = 0 and Charged Off = 1. Historical underwriting differences remain a limitation.
+- Retain origination-year and contractual-term cohorts with label coverage strictly above 99.9%; remove remaining unlabeled rows only afterward.
+- Final study population: **676,302 loans and 109 columns**, comprising 575,756 fully paid loans (85.13%) and 100,546 charged-off loans (14.87%).
+- Retained cohorts: 36-month loans from 2007-2015 and 60-month loans from 2010-2013. Overall origination coverage is June 2007-December 2015.
+- The final population retains 29.92% of the pre-cohort-selection loans and is 91.83% 36-month loans. Selection changes both historical coverage and term composition.
+- Two charge-off labels remain inconsistent with full recorded principal repayment. They are retained and documented as unresolved; unpaid interest/fees or reporting differences remain hypotheses.
 
-- Establish a reproducible data preparation and evaluation methodology for credit default prediction.
-- Investigate the distribution, quality, and predictive relevance of historical lending data.
-- Compare at least five machine learning algorithms under a consistent experimental protocol.
-- Examine the effects of preprocessing, feature engineering, class imbalance, and hyperparameter optimization where relevant.
-- Assess model discrimination, calibration, temporal generalization, and stability.
-- Investigate model explainability, limitations, and potential implications for credit risk management.
-- Explore deep learning approaches if the initial findings motivate a meaningful research question.
+The 99.9% rule is a researcher-selected operational criterion, not a literature-prescribed threshold. Near-complete observed labels do not eliminate selection bias or establish exact contractual follow-up.
 
-## Dataset
+## Local artifacts
 
-The initial data source is the [Lending Club Loan Data dataset](https://www.kaggle.com/datasets/wordsforthewise/lending-club), which includes historical records of accepted and rejected loan applications.
+| Artifact | Status |
+| --- | --- |
+| Raw accepted and rejected archives | Available locally, excluded from Git |
+| Original external dictionary (`00_data/data_dictionary.tsv`) | Available locally; incomplete reference |
+| Revised dictionary (`00_data/credit_compass.tsv`) | Pending explicit export |
+| Study population (`00_data/processed/credit_compass_study.csv.gz`) | Pending explicit export |
+| Audit evidence (`high_risk_df`) | Retained in the Notebook 01 kernel; reproducible by rerunning the notebook |
 
-The initial investigation will focus on accepted loans with observable repayment outcomes, using `accepted_2007_to_2018Q4.csv.gz`. The rejected applications dataset is outside the initial scope because repayment outcomes are not observed for rejected applicants.
+See [data provenance and artifact documentation](00_data/README.md) and the [research log](RESEARCH_LOG.md). Raw and generated datasets must not be committed.
 
-The precise target definition, eligible loan statuses, observation window, cohort inclusion criteria, and feature availability will be established during data preparation. In particular, the investigation will distinguish information available at the intended prediction time from information recorded after loan origination to mitigate target leakage.
-
-The accepted-loan population is subject to selection effects from historical lending decisions. Results on this population will not automatically generalize to all loan applicants.
-
-The accepted and rejected loan archives are available locally in `00_data/raw/`. Their source, verified SHA-256 checksums, and verification instructions are documented in the [data README](00_data/README.md). The download date and Kaggle dataset version have not been recorded.
-
-The local `00_data/data_dictionary.csv` is an incomplete reference for field definitions. Coverage must be checked against the actual dataset columns during data preparation; missing definitions and prediction-time availability remain to be verified.
-
-Raw data will be preserved unchanged and kept outside Git. Dataset versions and transformations will be documented as they are established.
-
-## Research methodology
-
-The following is an initial research plan. Specific methods and experimental choices will be justified, documented, and revised as evidence becomes available.
-
-### 1. Data preparation
-
-- Review dataset provenance, schema, and available documentation.
-- Define the binary target and eligible observation population.
-- Conduct exploratory data analysis, including class distributions, missingness, outliers, and temporal patterns.
-- Identify potential leakage, inconsistent records, and features unavailable at prediction time.
-- Establish training, validation, and test partitions, considering chronological splits and outcome maturity.
-- Define reproducible preprocessing procedures, fitting data-dependent transformations exclusively on the appropriate training data.
-
-### 2. Baseline modeling
-
-- Establish a simple reference model and compare at least five machine learning algorithms.
-- Select evaluation metrics and model comparison criteria before experimentation.
-- Evaluate candidate models under consistent data partitions and validation conditions.
-- Investigate appropriate approaches to class imbalance and hyperparameter selection.
-- Identify promising candidates for further investigation based on documented evidence.
-
-### 3. Iterative investigation
-
-Subsequent phases will be defined by the findings of earlier experiments. Potential directions include feature engineering, model optimization, probability calibration, temporal robustness, model explainability, error analysis, and deep learning.
-
-These are candidate research directions, not commitments to particular techniques or claims of novelty. Each extension should address a clear research question and provide sufficient value relative to its experimental cost.
-
-### 4. Evaluation and interpretation
-
-Candidate evaluation measures include ROC-AUC (and its corresponding Gini coefficient), precision-recall metrics, probability calibration measures, and threshold-dependent classification metrics. Population Stability Index (PSI) may be considered for monitoring distribution shifts alongside direct measures of predictive performance over time.
-
-Final metric selection, thresholds, validation procedures, and comparison criteria will be established before the corresponding experiments. The held-out test set will be reserved for final assessment rather than model selection or iterative tuning.
-
-Results will be interpreted in the context of the available data, selection bias, potential temporal shifts, and the limitations of historical lending outcomes as a proxy for future credit risk. The project is a research investigation, not a production credit decisioning system.
-
-## Repository architecture
-
-The repository follows a phase-oriented structure. Each research phase may contain its own notebooks, scripts, configurations, results, and documentation as needed.
+## Repository layout
 
 ```text
-lending-club-risk-modeling/
-├── 00_data/
-│   ├── raw/                    # Immutable source datasets (not tracked in Git)
-│   └── processed/              # Derived datasets and partitions
-├── 01_data_preparation/        # Data audit, EDA, and preprocessing
-├── 02_baseline_modeling/        # Initial model comparison and experimentation
-├── 99_deliverables/             # Consolidated academic and research outputs
-├── AGENTS.md                    # Repository-specific agent instructions
-├── README.md                    # Project overview and navigation
-├── RESEARCH_LOG.md              # Research decisions and experimental history
-├── requirements.txt            # Python dependencies
-└── .gitignore                   # Version control exclusions
+00_data/                  Local raw inputs, dictionaries and processed datasets
+01_data_preparation/      Record audit, target construction and population preparation
+02_baseline_modeling/     Subsequent model comparison and experimentation
+99_deliverables/          Academic deliverables and supporting material
+AGENTS.md                 Commit conventions and scientific traceability
+RESEARCH_LOG.md           Dated decisions, verified findings and open questions
+requirements.txt          Pinned and grouped project dependencies
 ```
 
-This is the initialized repository layout. Additional phases and supporting infrastructure will be introduced only when justified by the investigation. The numbering expresses the progression of the research, not a requirement that experimentation be strictly linear.
+## Environment and reproduction
 
-## Reproducibility and research practices
+The verified environment uses Python 3.13.3, Pandas 3.1.1 and Matplotlib 3.11.2.
 
-The project will follow these principles:
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-- **Data integrity:** preserve original data and make derived datasets traceable to their source and transformation procedures.
-- **Experimental traceability:** associate meaningful experiments with identifiable hypotheses, configurations, dataset versions, and code revisions.
-- **Leakage prevention:** respect the prediction-time information boundary and isolate held-out evaluation data.
-- **Comparable evaluation:** use consistent experimental conditions and document changes that invalidate comparisons with previous results.
-- **Scientific integrity:** distinguish hypotheses, observations, interpretations, and conclusions; retain relevant negative and inconclusive findings.
-- **Incremental architecture:** introduce complexity only when it serves an identified research need.
+Open Notebook 01 with the project environment and run it from top to bottom, from the repository root or notebook directory. It progressively filters `accepted_df`; restart the kernel before a clean rerun. Raw archives remain unchanged. The rejected archive is audited in chunks, and accepted-file parser settings limit temporary memory without reducing numerical precision.
 
-Python is the intended primary programming language, with Jupyter notebooks used for exploration and documentation. Environment setup and reproduction instructions will be added as the implementation becomes available.
+Export cells are now enabled. For analytical reruns without rewriting local artifacts, comment them first. The initial verified run retained all relevant outputs and did not export data. High-risk audit fields are deliberately absent from the modeling-data export. `id` is a join key and `target` the outcome; neither is a predictor.
 
-Git history will follow Conventional Commits with research-specific extensions. Repository-wide agent guidance will be maintained in `AGENTS.md`; the research log will complement Git history with methodological context and experimental findings.
+## Planned research work
 
-## Academic deliverables
+1. Investigate temporal partitions and document a provisional train/validation/test configuration.
+2. Perform predictor EDA exclusively on the provisional training population.
+3. Prepare train-fitted preprocessing with configurable, explicitly provisional defaults.
+4. Establish baseline and model-comparison methodology, including at least five classifiers, calibration and temporal evaluation.
+5. Prepare the partial course submission due December 2, 2026. Expensive model searches await preprocessing review.
 
-The initial academic milestone is a partial course submission covering the business problem, related literature, dataset description, exploratory analysis, preprocessing, and proposed experimental methodology. The submission does not require completed model experiments.
+Final partitions, feature exclusions, imputation, encoding, outlier handling and evaluation choices require researcher review. No predictive performance claims or scientific contributions are asserted at this stage.
 
-A subsequent course submission will include experimental results, model comparison, evaluation, discussion, and conclusions. Course-specific formatting requirements will be addressed through consolidated artifacts in `99_deliverables/`, without constraining the architecture of the underlying research.
+## Limitations
 
-Further research beyond the course requirements may investigate additional questions or methods, depending on the evidence and feasibility of the work.
-
-## Project status
-
-| Phase | Status |
-| --- | --- |
-| Research planning and repository architecture | In progress |
-| Dataset acquisition and preparation | Raw archives available locally; preparation not started |
-| Baseline modeling | Not started |
-| Iterative research and advanced experiments | Not started |
-| Model evaluation and interpretation | Not started |
-| Academic deliverables | Not started |
-
-No experimental results, performance claims, or scientific contributions are asserted at this stage.
+Accepted-loan selection, a single outcome snapshot, incomplete field documentation, unverified snapshot date, historical policy changes, different retained year ranges by term, and two unresolved audit cases limit interpretation. The final schema is not an approved predictor set. Observations are descriptive and do not establish causal effects or generalization to future borrowers.
