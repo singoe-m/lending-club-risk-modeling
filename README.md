@@ -116,8 +116,12 @@ establish temporal generalization for later 60-month loans absent from its holdo
 The [experimental methodology](02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md)
 contains the approved underwriting ablation and remaining modeling proposals.
 Reference preprocessing is approved, exported and verified; unresolved data
-questions, model-specific alternatives, metrics and tuning design remain for modeling. Deliverable planning and reference material remain later tasks. No
-predictive performance claims are made.
+questions, model-specific alternatives, metrics and tuning design remain for modeling. The [partial submission plan](99_deliverables/PARTIAL_SUBMISSION_PLAN.md),
+[consolidated-notebook outline](99_deliverables/CONSOLIDATED_NOTEBOOK_OUTLINE.md),
+[related-work notes](99_deliverables/RELATED_WORK.md) and
+[references](99_deliverables/references.bib) support preparation, not a
+finished report, deck or assembled submission. No predictive performance claims
+are made.
 
 ## Limitations
 

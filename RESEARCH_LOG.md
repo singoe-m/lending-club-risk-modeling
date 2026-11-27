@@ -121,6 +121,14 @@ research stages and should not be read as Git commit order.
 - **Verification:** All nine integrity tests pass. Notebook 04 executes in a fresh kernel and still produces 271 features; the fitted-pipeline artifact remains byte-identical. The implementation hash is updated in the artifact registry to `792e9f3b32fe8bd9863872fb01ca1f2e6bc8f987a91ebb303037a95a227a8f97`.
 - **Scope:** No target, cohort, partition or provisional treatment setting changed. Earlier eight-test records remain historical evidence of the earlier implementation checkpoint.
 
+## 2026-11-27 - Partial-submission supporting material prepared
+
+- **Type:** Deliverable preparation and verified literature support.
+- **Artifacts:** Four-page IEEE report plan with evidence/page budgets and a draft abstract; nine-slide ten-minute presentation outline; consolidated-notebook assembly map; related-work questions and six verified candidate papers; seven BibTeX records including the SEC source.
+- **Verification:** Bibliographic details were checked against publisher/primary pages. Local Markdown links and bibliography structure pass. Numbers are sourced from the executed notebooks; no classifier performance, novelty claims or group-contribution percentages are invented.
+- **Status:** These are outlines and supporting material, not a completed rendered report, slide deck or assembled submission notebook. Course rubric, authorship and methodological choices still require researcher input.
+- **Handoff:** All four research notebooks are executed, local artifacts are verified, nine preprocessing tests pass and no classifier search has run. Review partition scope and feature availability before approving treatment/metric choices and conducting model experiments.
+
 ## 2026-11-27 - Complementary partition configurations approved and exported
 
 - **Type:** Approved methodological revision and data/provenance verification.
