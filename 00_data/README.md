@@ -143,9 +143,8 @@ records the source/configuration hashes, package versions, counts and artifact
 SHA-256 hashes. Stable source row order and fixed gzip timestamps make exports
 reproducible in the pinned environment.
 
-Local partition reports record verified output sizes and hashes. A
-consolidated artifact registry is a later documentation task; loan-level data
-remain outside Git.
+The [artifact registry](../01_data_preparation/ARTIFACTS.md) records the
+verified output sizes and hashes without versioning loan-level data.
 
 ## Superseded artifacts and downstream scope
 
@@ -159,10 +158,10 @@ historical outputs from the retired 95,902-loan training design. The previous
 271-feature fitted object and its statistics must not be reused with the new
 partitions. These historical files are retained; they are not current evidence
 for either active configuration. Notebook 03 now records completed and reviewed
-training-only EDA for the two active configurations. Notebook 04 now verifies approved active preprocessing in memory. No updated
-fitted artifacts or transformed datasets have been exported, and existing
-on-disk objects may not match its current source configuration. No classifiers
-have been trained.
+training-only EDA for the two active configurations. Notebook 04 has now
+exported independently fitted and verified active preprocessing artifacts.
+The historical provisional object remains superseded. No transformed datasets
+or classifiers have been produced.
 
 ## Reviewed active training EDA
 
@@ -209,17 +208,43 @@ Chronological evaluation remains retrospective because historical label-availabi
 dates are unknown; loan-ID disjointness does not imply borrower disjointness.
 
 
-## Current preprocessing implementation: no new artifacts
+## Verified active preprocessing exports
 
-Notebook 04's approved source now derives credit-history duration and the FICO
-interval midpoint, removes their raw source fields from predictors, and excludes
-ZIP codes while retaining state. The reference settings passed fresh-kernel
-in-memory verification for both active protocols; all 14 regression tests pass.
+Notebook 04 completed all 11 code cells sequentially in a fresh project kernel
+with authorized exports. Both protocols retain their independent training-only
+fitted state. All 14 regression tests pass; every training row produced finite
+transformed values before persistence.
 
-This is a source/verification update, not an export. Existing processed datasets,
-fitted objects, feature-name files, manifests and reports remain unchanged.
-Their recorded provenance describes their original exports and may not match the
-current implementation/configuration. No artifact registry entry has been replaced
-with results from unperformed exports. Export commands remain disabled until
-separately authorized; the notebook outputs and research log describe the current
-in-memory results.
+| Configuration | Training rows | Predictors before encoding | Transformed features | Missingness indicators |
+| --- | ---: | ---: | ---: | ---: |
+| `stratified_random` | 473,411 | 69 | 246 | 53 |
+| `chronological` | 230,706 | 68 | 242 | 53 |
+
+Each `processed/preprocessing/<configuration>/` directory contains
+`preprocessor.joblib`, `feature_names.csv`, `exclusion_review.csv` and
+`preprocessing_report.json`. These are fitted transformations and audit metadata,
+not classifiers or transformed loan-level datasets. Keep all eight files outside
+Git. Reports identify training-source, implementation, configuration and EDA hashes;
+the [artifact registry](../01_data_preparation/ARTIFACTS.md) records exact
+file sizes and hashes.
+
+Both saved pipelines derive credit-history duration and the FICO interval midpoint,
+remove their raw date/FICO inputs from predictors, exclude ZIP and retain state,
+term and underwriting outputs. Independent read-back checks compare saved feature
+names and settings, verify report source hashes, transform 1,000 training rows per
+protocol and probe missing values and unseen categories. Values remain finite;
+source frames and fitted medians, scales and category vocabularies are unchanged.
+All 45 earlier study, partition, EDA and historical artifacts remain unchanged.
+
+An earlier export in these active directories contained 1,158 / 1,104 features
+with both derivations disabled and ZIP retained. It did not match the approved
+configuration. Those eight files were backed up under ignored
+`tmp/preprocessing-export-regeneration/superseded/` before authorized replacement;
+their hashes and mismatch evidence remain under `tmp/preprocessing-export-review/`.
+Older kernel state is a plausible explanation, not a verified cause.
+
+Export code is enabled; disable its save operations before an analytical rerun
+that should preserve artifacts. Refit preprocessing within every internal tuning
+fold. Current exclusion schemas were selected on outer training populations, so
+refitting alone does not provide strictly fold-isolated feature selection. The
+reserved 60-month configuration remains untouched; no model training has begun.

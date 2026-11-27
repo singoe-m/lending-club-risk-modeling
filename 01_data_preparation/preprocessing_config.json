@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "artifact_status": "current_implementation_not_exported",
+  "artifact_status": "export_configuration_approved",
   "schema_selection_scope": "respective_outer_training_population",
   "internal_validation_limitation": "Refitting transforms within inner folds does not undo outer-training-informed feature schema selection; strictly fold-isolated feature selection requires an inner-training-only schema procedure.",
   "settings": {

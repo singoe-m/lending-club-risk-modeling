@@ -96,8 +96,9 @@ exclusions and follow-up checks. No training rows or feature values were changed
 reviewed independent active preprocessing and has passed fresh-kernel in-memory
 verification: 246 random-protocol features and 242 chronological-protocol features.
 Credit-history duration and FICO interval midpoints are enabled; ZIP codes are
-excluded while state is retained. All 14 regression tests pass. No updated fitted
-artifact or transformed dataset has been exported, and no classifier is trained.
+excluded while state is retained. All 14 regression tests pass. Both fitted
+pipelines and their audit metadata are now exported and independently verified.
+No transformed dataset is exported and no classifier is trained.
 
 Retain `grade`, `sub_grade` and `int_rate`: they were available at origination and
 are not target leakage under the investor-oriented scenario. Modeling will compare
@@ -126,8 +127,9 @@ The revised dictionary and 676,302-loan study population remain unchanged. The
 three approved partition configurations have been generated and verified. Old
 partition files and the future pool have been removed. Historical EDA and fitted
 preprocessing remain retained but superseded. Notebook 03 now records reviewed
-EDA for both active training populations. Notebook 04 now records the finalized in-memory verification. Artifact generation
-and independent export verification remain deferred pending explicit authorization. See the [research log](RESEARCH_LOG.md) for the methodological
+EDA for both active training populations. Notebook 04 completed a fresh-kernel
+rerun with authorized exports. Independent read-back checks confirm both saved
+pipelines and their feature schemas; hashes are registered separately. See the [research log](RESEARCH_LOG.md) for the methodological
 revision and its effect on comparability.
 
 ## Preprocessing review and checks
@@ -140,9 +142,10 @@ and uncentered numerical scaling; clipping and frequency grouping are disabled.
 Credit-history duration and FICO interval midpoint are enabled. ZIP codes are
 excluded and state is retained. Notebook 03 now records approved exclusions and required investigations;
 the approved reference settings and engineering are now verified in memory for
-both active configurations. Alternative estimator-specific representations remain
-modeling questions. Existing fitted objects and their recorded hashes refer to
-prior exports and are not updated by this verification.
+both active configurations. The approved fitted pipelines, feature names,
+exclusion ledgers and reports are local under `00_data/processed/preprocessing/`.
+Independent read-back verification confirms their provenance and configuration.
+Alternative estimator-specific representations remain modeling questions.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -158,6 +161,6 @@ behavior, not predictive performance. Historical fitted outputs under
 No classifier or large transformed matrix is exported. Temporary editing and
 verification helpers remain under ignored `tmp/`.
 
-Source and configuration-specific partition hashes are recorded in
-the local partition reports; a consolidated registry remains to be added. `01_data_preparation/` groups
+The [artifact registry](01_data_preparation/ARTIFACTS.md) records source and
+configuration-specific partition and preprocessing hashes. `01_data_preparation/` groups
 maintained companion code, configuration and provenance; generated data stay local.
