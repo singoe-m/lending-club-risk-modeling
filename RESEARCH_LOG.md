@@ -212,6 +212,13 @@ research stages and should not be read as Git commit order.
 - **Scope:** No population, labels, cohorts, predictors, preprocessing decisions or historical research results changed. Current support checks for future chronological validation years 2011/2012/2013 pass without fitting models or executing folds. Outer-training schema and retrospective-label limitations remain explicit. No history rewrite, remote push or Paideia upload.
 - **Evidence:** `99_deliverables/01_partial/RELEASE_VALIDATION.md`, `RELEASE_SHA256SUMS.txt`; detailed local evidence and downloads under ignored `tmp/release_2026-12-02/`.
 
+## 2026-12-02 - Release notebook byte identity normalized
+
+- **Type:** Packaging correction, no scientific or executable-source change.
+- **Finding:** Final byte comparison found Windows CRLF in the notebook/ZIP versus LF in the Git blob. Parsed source, outputs and execution evidence were identical, but SHA-256 differed by serialization.
+- **Correction:** Normalize the deliverable notebook to LF and add a path-specific `.gitattributes` rule; rebuild the exact four-file ZIP and its checksums. Preserve the prior build and manifest in ignored temporary evidence. Verify Git/canonical/ZIP notebook byte identity, CRC and extracted-file hashes.
+- **Scope:** No rerun, population or artifact mutation, result change, history rewrite, push or Paideia upload. Record the correction in a new commit.
+
 ## Entry template
 
 Copy this template for each future entry and complete only applicable fields.

@@ -1,0 +1,2 @@
+# Keep the release notebook byte-identical across platforms and in the ZIP.
+/99_deliverables/01_partial/Notebook_Grupo_1.ipynb text eol=lf

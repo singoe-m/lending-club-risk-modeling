@@ -23,6 +23,7 @@ historial ni se subió contenido a Paideia. Los commits de este cierre son nuevo
 | Informe | PASS | PDF español de cuatro páginas A4, estilo IEEE en dos columnas, revisión visual de todas las páginas. |
 | Presentación | PASS | PDF actualizado de Canva de 12 diapositivas, revisión visual de las 12, hash coincidente con el registro actual de Drive; no se utilizó el PDF antiguo. |
 | Autoevaluación | PASS | Cuatro integrantes: Marcelo 100 %; Victoria, Edward y Jose 75 % cada uno; PDF revisado visualmente. |
+| Versionado y serialización | PASS | Commits nuevos, sin reescritura; el notebook usa LF mediante una regla específica de `.gitattributes` y coincide byte a byte entre Git, archivo canónico y miembro del ZIP. |
 | ZIP | PASS | Cuatro archivos exactos en raíz; sin directorios, borradores ni versiones antiguas; CRC, extracción y SHA-256 comprobados. |
 
 ## Conteos verificados
@@ -69,6 +70,7 @@ el cierre valida el modo no destructivo, no autoriza sobrescribir exportaciones.
 - El lanzamiento de IPython emitió un aviso de transporte TCP sin cifrar, en el arranque local; no fue una advertencia del análisis ni se ocultó. Las salidas del notebook no contienen advertencias.
 - La fuente histórica de Drive conservaba un aviso por bottleneck 1.4.2 frente a requisito >=1.5.0. Ese aviso no apareció en la ejecución local. Las 91 advertencias de fragmentación de un ensayo anterior tampoco reaparecieron.
 - Poppler advirtió falta de fuentes de sustitución Symbol/ArialUnicode al renderizar; se inspeccionaron los PNG finales y no se observaron defectos de texto en el informe ni la autoevaluación.
+- El cotejo final detectó CRLF en el archivo de Windows frente a LF en el blob de Git. Se normalizó únicamente la serialización, se fijó LF para el notebook y se reconstruyeron ZIP/checksums; el código, los resultados y la ejecución no cambiaron. El manifiesto y ZIP previos se conservan bajo `tmp/`.
 - No hay bloqueos pendientes para el ensamblaje. La carga a Paideia corresponde al usuario y no se realizó. No se ejecutó push.
 
 ## Archivos y trazabilidad
