@@ -1,6 +1,6 @@
-# Proposed experimental methodology
+# Approved experimental design for the modeling phase
 
-Status: **population and outer partition configurations approved; EDA policy and three-arm underwriting ablation approved; other modeling settings remain proposals. No classifier experiments have been run.**
+Status: **data preparation closed for the partial delivery. Population, outer partitions, EDA, preprocessing and three-arm underwriting ablation remain approved. On December 2, 2026, the researcher approved the selection metrics, three internal folds per active protocol and initial randomized-search design below. No classifier experiments or hyperparameter searches have been run. Operating threshold, definitive calibration, final refit and uncertainty procedures remain deferred to modeling.**
 
 ## 1. Question and prediction boundary
 
@@ -45,8 +45,8 @@ Notebook 04 now provides approved active preprocessing exports with independent
 read-back verification. Historical provisional objects remain superseded.
 For each active configuration, all feature treatment, fitting, tuning and evaluation
 must be independent. The modeling proposals below need adaptation to that
-configuration's training data; no cross-validation settings or new treatment
-choices beyond the documented EDA decisions and ablation design are implied by these approvals. Do not select boundaries
+configuration's training data. The internal validation and search decisions below
+are approved; this does not approve new feature treatments or predictive findings. Do not select boundaries
 using favorable target proportions or performance.
 
 ## 3. Baselines and five candidate classifiers
@@ -125,10 +125,11 @@ independence. Do not transfer learned state or held-out findings across protocol
 
 Positive class is charge-off (`target = 1`). Record denominators and prevalence for every evaluated population and contractual-term stratum.
 
-| Measure | Proposed role | Interpretation |
+| Measure | Approved role | Interpretation |
 | --- | --- | --- |
-| Average precision (AP) and PR curve | Candidate primary ranking criterion, pending approval | Focuses on retrieval of the positive class; depends on class prevalence. Use scikit-learn AP, not an ambiguously interpolated PR area. |
-| ROC-AUC | Complementary discrimination | Ranking of positives relative to negatives; does not establish calibration or operational usefulness. |
+| Average precision (AP) and PR curve | Complementary positive-class retrieval assessment | Focuses on retrieval of the positive class; depends on class prevalence. Use scikit-learn AP, not an ambiguously interpolated PR area. |
+| ROC-AUC | Primary selection metric; maximize mean internal-validation ROC-AUC | Ranking of positives relative to negatives; does not establish calibration or operational usefulness. |
+| Credit Gini = 2 × ROC-AUC − 1 | Equivalent reporting transformation | Same ranking and information as ROC-AUC; not independent evidence or an additional selection criterion. |
 | Log loss and Brier score | Probability-quality assessment | Proper scoring rules reflect multiple aspects of probabilistic performance; neither alone isolates calibration. |
 | Reliability diagram | Calibration inspection | Compare predicted and observed shares with group counts; binning introduces uncertainty. |
 | Precision, recall, F1 and confusion matrix | Threshold-specific description | Threshold must be chosen without the test set and tied to the research objective. |
@@ -142,13 +143,13 @@ Report probability quality together with [calibration curves](https://scikit-lea
 
 1. Preserve the approved population, partitions and reference preprocessing. Keep unresolved field-eligibility deferrals explicit before model comparison.
 2. Fit an untuned reference for each approved candidate using identical partition assignments.
-3. Use expanding-window folds inside training, with preprocessing refitted within each fold. Candidate year-based internal validation periods could be 2011 and 2012; verify sufficient terms/classes before adoption.
-4. Use a small randomized search or explicit, limited configurations rather than an exhaustive grid. A proposed initial cap is 15 configurations per candidate and two chronological folds; this budget is not yet approved.
-5. Compare the resulting frozen candidates on validation using the approved primary criterion, probability quality, term-specific outcomes, complexity and resource use. Record all tried configurations, not only the best result.
-6. Freeze the model family, treatment policy, calibration approach and decision threshold. Only then access the test set for final predictive assessment.
-7. If refitting on training plus validation, refit preprocessing and any calibration consistently inside the approved design, and preserve the untouched test set. Record the final fit population separately.
+3. Random protocol: use three internal folds jointly stratified by `target` and contractual `term`, with shuffling and recorded seed 42. Chronological protocol: use three expanding windows, validating in 2011, 2012 and 2013 respectively; each training window contains only earlier origination years within the outer training population. Verify class and term support in every training and validation window before executing folds. Do not alter the approved outer population to accommodate a fold.
+4. Use randomized search with recorded seed 42 and up to 15 initial configurations per algorithm, ablation arm and protocol. Select by maximizing mean internal-validation ROC-AUC. The initial search may be expanded according to stability and available resources; record any expansion and its rationale. Refit every learned transformation within every fold and candidate; never reuse fitted statistics or selected hyperparameters between protocols or arms.
+5. Compare internally selected candidates on their own outer validation partition using ROC-AUC, complementary AP/PR, probability quality, term-specific outcomes, complexity and resource use. Record all tried configurations, not only the best result. Outer validation is separate from internal optimization folds.
+6. Freeze methodological and model-selection decisions before accessing test for final predictive assessment. Threshold selection, definitive calibration, final refit and uncertainty procedures are deferred to modeling and must be resolved and documented before test access.
+7. Do not assume a final training-plus-validation refit at this checkpoint. Decide its population and calibration design during modeling; if adopted, refit preprocessing consistently and preserve the untouched test set. Record the final fit population separately.
 
-No shuffled random cross-validation should be silently substituted for the chronological protocol. Avoid repeatedly evaluating the test set. Internal folds have the same unknown-label-availability limitation as the outer split.
+The three stratified random folds apply only to the random protocol; they must not replace the three chronological windows. Avoid repeatedly evaluating the test set. Internal folds have the same unknown-label-availability limitation as the outer split.
 
 ### Parameters worth investigating after approval
 
@@ -188,8 +189,10 @@ Use at most two compute threads initially, one fit at a time, bounded estimator 
 - [x] Notebook 03 EDA decisions, initial exclusions and required investigations.
 - [x] Three-arm underwriting ablation under both active protocols.
 - [x] Reference preprocessing and approved date/FICO/geography changes, exported and independently verified for both active protocols.
-- [ ] Primary metric and any operating-threshold objective.
-- [ ] Internal chronological folds, tuning budget and final refit procedure.
+- [x] ROC-AUC primary; equivalent credit Gini; complementary AP/PR and probability-quality measures (approved December 2, 2026).
+- [ ] Operating-threshold objective (deferred to modeling).
+- [x] Three joint-stratified random folds; three chronological windows validating in 2011/2012/2013; seed 42; up to 15 initial configurations per algorithm/arm/protocol. Verify chronological support before execution.
+- [ ] Final refit procedure (deferred to modeling).
 - [ ] Calibration and uncertainty plan.
 
 The implementation checks and artifact exports completed so far do not substitute for these research decisions.

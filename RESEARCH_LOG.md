@@ -193,6 +193,15 @@ research stages and should not be read as Git commit order.
 - **Independent verification:** Reloaded both pipelines, compared feature names and approved settings, verified source/configuration/implementation/EDA hashes, transformed 1,000 training rows per protocol and exercised missing/unseen probes. Sparse values are finite; source frames and fitted medians, scales and category vocabularies remain unchanged. Fresh notebook execution additionally checked every training row. Exact artifact sizes and SHA-256 hashes are registered in `01_data_preparation/support/ARTIFACTS.md`.
 - **Boundaries:** No population, target, partition, EDA or methodological choices changed. No held-out or reserved population was analyzed. Outer-training-selected schema limitations and internal-fold refitting requirements remain. Notebook export code is enabled; disable persistence before reruns intended to preserve artifacts. No push is authorized.
 
+## 2026-12-02 - Modeling selection design approved for the partial release
+
+- **Type:** Researcher-approved future modeling design; data preparation remains closed.
+- **Metrics:** Select by mean internal ROC-AUC; report credit Gini = 2 × ROC-AUC − 1 as an equivalent transformation, not independent evidence. AP/PR are complementary; log loss, Brier and calibration diagrams assess probability quality.
+- **Internal validation:** Random protocol uses three folds jointly stratified by target and contractual term, shuffled with seed 42. Chronological protocol uses expanding training windows and validation years 2011, 2012 and 2013, with only earlier origination years in each training window. Verify class and term support before execution and retain the unknown historical label-availability limitation.
+- **Search:** Randomized search with recorded seed 42; up to 15 initial configurations per algorithm, ablation arm and protocol, expandable according to stability and resources with justification. Maximize mean internal-validation ROC-AUC; refit transformations in every fold. Schemas selected from outer training are not strictly fold-isolated feature selection.
+- **Selection boundary:** Compare candidates on their own outer validation partition; use test only after freezing decisions. Preserve the three approved arms, including exclusion of direct underwriting derivatives such as installment in the borrower/loan-only arm. Threshold, definitive calibration, final refit and uncertainty procedures remain deferred to modeling.
+- **Scope:** No predictive experiments, hyperparameter search, new cohort rules, labels, preprocessing policies or historical-result changes are authorized by this entry. Earlier proposal records remain unchanged as historical evidence.
+
 ## Entry template
 
 Copy this template for each future entry and complete only applicable fields.

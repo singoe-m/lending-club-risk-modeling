@@ -116,9 +116,19 @@ retrospective because historical label-availability dates are unknown; it cannot
 establish temporal generalization for later 60-month loans absent from its holdouts.
 
 The [experimental methodology](02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md)
-contains the approved underwriting ablation and remaining modeling proposals.
+records the approved underwriting ablation and the modeling design approved on
+December 2, 2026.
 Reference preprocessing is approved, exported and verified; unresolved data
-questions, model-specific alternatives, metrics and tuning design remain for modeling. The [partial submission plan](99_deliverables/01_partial/PARTIAL_SUBMISSION_PLAN.md),
+questions and model-specific alternatives remain for modeling. ROC-AUC is the
+primary selection metric; Gini is its equivalent transformation. Internal validation
+uses three joint-stratified folds for random evaluation and three expanding
+chronological windows validating in 2011, 2012 and 2013, subject to class/term
+support checks. Randomized search uses seed 42 and up to 15 initial configurations
+per algorithm, arm and protocol, maximizing mean internal ROC-AUC. AP/PR and
+probability-quality measures are complementary. Transformations are refitted inside
+each fold; outer-training-selected schemas are not strictly fold-isolated selection.
+Outer validation compares candidates; test is reserved until decisions are frozen.
+Thresholds, definitive calibration, final refit and uncertainty remain deferred. The [partial submission plan](99_deliverables/01_partial/PARTIAL_SUBMISSION_PLAN.md),
 [consolidated-notebook outline](99_deliverables/01_partial/CONSOLIDATED_NOTEBOOK_OUTLINE.md),
 [related-work notes](99_deliverables/01_partial/RELATED_WORK.md) and
 [references](99_deliverables/01_partial/references.bib) support preparation, not a

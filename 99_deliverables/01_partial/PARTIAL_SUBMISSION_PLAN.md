@@ -36,7 +36,7 @@ Use the course-provided template and confirm the actual rubric. The official [IE
 2. **Data and outcomes:** Establish valid loan records and a charge-off proxy, distinguish unresolved statuses, and separate post-origination evidence from predictors.
 3. **Population:** Apply the chosen near-complete-label criterion and quantify what changes; do not describe the resulting distribution as proven unbiased.
 4. **Development:** Present both active evaluation configurations and the reserved 60-month scope. Present reviewed training EDA and independently verified preprocessing, distinguishing fitted pipelines from transformed datasets and classifiers.
-5. **Experiment proposal:** Compare at least five classifiers under consistent row assignments and training-fitted transformations; propose metrics and bounded tuning.
+5. **Experiment proposal:** Compare at least five classifiers under consistent row assignments and training-fitted transformations; use the approved ROC-AUC selection metric, complementary metrics, three internal folds per active protocol and bounded randomized search; no models have been trained.
 6. **Limitations:** Historical accepted loans, unknown outcome-availability dates, policy changes, different term coverage, incomplete field documentation and unresolved audit cases.
 
 ### Draft abstract for adaptation
@@ -78,6 +78,6 @@ Use [RELATED_WORK.md](RELATED_WORK.md) for verified candidate references and pre
 - Confirm course rubric, title, author names, affiliations and required submission format.
 - Keep updated preprocessing artifact generation deferred until explicit authorization.
 - Complete the approved availability/data-quality investigations and resolve exact preprocessing settings.
-- Agree on primary metric, threshold objective, tuning/calibration plan and compute budget.
+- Primary metric and internal-search design are approved as of December 2, 2026; defer threshold objective, definitive calibration, final refit and uncertainty to modeling. Record resource-dependent search expansions.
 - Supply any required individual-contribution information from actual team work.
 - Assemble and visually inspect the final four-page report and presentation; these outlines are not substitutes for that final layout check.
