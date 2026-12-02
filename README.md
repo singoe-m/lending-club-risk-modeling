@@ -196,3 +196,17 @@ responsible for the interpretation and validation of the work.
 
 This project is licensed under the [MIT License](LICENSE). Third-party datasets
 retain their original licensing terms.
+
+## Partial-delivery technical release — December 2, 2026
+
+The portable [consolidated notebook](99_deliverables/01_partial/Notebook_Grupo_1.ipynb)
+passed a fresh-kernel run and independent checks against the original population,
+three partition manifests and transformed-feature names, with all 14 regression
+tests passing. Exports were disabled; original data and approved artifacts are
+unchanged. No predictive experiments have begun. The local `P1_Grupo_1.zip` contains
+exactly the Spanish four-page A4 paper, verified notebook, current 12-slide Canva
+PDF and contribution self-assessment (Marcelo 100%, other members 75% each).
+The ZIP and downloaded PDFs remain local; they are not staged as source changes.
+See [release validation](99_deliverables/01_partial/RELEASE_VALIDATION.md) for checks,
+incidents, environment and [SHA-256 hashes](99_deliverables/01_partial/RELEASE_SHA256SUMS.txt).
+Nothing has been uploaded to Paideia.

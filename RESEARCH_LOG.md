@@ -202,6 +202,16 @@ research stages and should not be read as Git commit order.
 - **Selection boundary:** Compare candidates on their own outer validation partition; use test only after freezing decisions. Preserve the three approved arms, including exclusion of direct underwriting derivatives such as installment in the borrower/loan-only arm. Threshold, definitive calibration, final refit and uncertainty procedures remain deferred to modeling.
 - **Scope:** No predictive experiments, hyperparameter search, new cohort rules, labels, preprocessing policies or historical-result changes are authorized by this entry. Earlier proposal records remain unchanged as historical evidence.
 
+## 2026-12-02 - Partial-delivery notebook and academic release verified
+
+- **Type:** Technical reproducibility and packaging checkpoint; no predictive experiment.
+- **Version choice:** Local notebook matched its committed version. Drive held the same computational code except the three input paths, with a completed eight-cell run and historical optional-bottleneck warning. Selected that complete source on content, preserved all candidates and updated execution disclosure, portable paths and approved future methodology.
+- **Verification:** The 14 repository regression tests passed (0.206 s). A fresh kernel ran the consolidated preparation and its 14 embedded checks, followed by independent comparison against original population metadata by ID, all three partition manifests and feature-name lists. All acceptance counts match; the run and audit took 60.510 s, with no errors or warnings in notebook outputs. All data files retain hashes, sizes and modification times; exports remained disabled.
+- **Incidents and limits:** Sandbox kernel startup was interrupted before any analytical output, then a permitted local launch succeeded. Host transport and historical bottleneck notices, and PDF renderer font-substitution notices, are documented. Peak fit memory is not established because the sampled PID was the launcher. Optional export branches were not rerun.
+- **Artifacts:** Spanish IEEE-style paper verified at four A4 pages; current Canva PDF verified at 12 slides and against Work's Drive checksum; self-assessment has Marcelo 100% and the other three members 75%. Assembled P1_Grupo_1.zip with exactly four root files and verified CRC, extracted bytes and SHA-256. Old 11-slide PDF and historical ZIPs were not used.
+- **Scope:** No population, labels, cohorts, predictors, preprocessing decisions or historical research results changed. Current support checks for future chronological validation years 2011/2012/2013 pass without fitting models or executing folds. Outer-training schema and retrospective-label limitations remain explicit. No history rewrite, remote push or Paideia upload.
+- **Evidence:** `99_deliverables/01_partial/RELEASE_VALIDATION.md`, `RELEASE_SHA256SUMS.txt`; detailed local evidence and downloads under ignored `tmp/release_2026-12-02/`.
+
 ## Entry template
 
 Copy this template for each future entry and complete only applicable fields.

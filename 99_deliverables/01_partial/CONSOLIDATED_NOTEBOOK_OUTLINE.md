@@ -1,6 +1,6 @@
 # Consolidated submission notebook ? assembly outline
 
-Status: assembly plan and evidence map. Notebook 02 now records approved partitions; Notebook 03 contains reviewed active training EDA; Notebook 04 verifies the approved preprocessing through fresh-kernel execution and verified fitted exports. A finished single-file submission has not yet been assembled.
+Status: assembly plan and evidence map. Notebook 02 now records approved partitions; Notebook 03 contains reviewed active training EDA; Notebook 04 verifies the approved preprocessing through fresh-kernel execution and verified fitted exports. The standalone consolidated notebook is `Notebook_Grupo_1.ipynb`; the December 2 technical-release checks and remaining packaging dependencies are recorded in `RELEASE_VALIDATION.md`.
 
 ## Intended reading order
 
@@ -24,7 +24,7 @@ Status: assembly plan and evidence map. Notebook 02 now records approved partiti
 | Final population | Notebook 01, sections 9-10 | Attrition and final scope; IDs/outcomes outside predictors |
 | Evaluation configurations | `02_population_partitioning.ipynb` | Approved settings, configuration-specific coverage, reserved status and manifest verification |
 | Predictor EDA | `03_training_population_eda.ipynb` | Configuration-specific training evidence, approved decisions and planned underwriting ablation |
-| Preprocessing | `04_feature_preprocessing.ipynb`, `01_data_preparation/support/preprocessing.py` | Independent training-only fits, approved engineering, fourteen tests, disabled artifact exports |
+| Preprocessing | `04_feature_preprocessing.ipynb`, `01_data_preparation/support/preprocessing.py` | Independent training-only fits, approved engineering, fourteen tests, opt-in exports disabled during release verification |
 | Protocol | `02_baseline_modeling/EXPERIMENTAL_METHODOLOGY.md` | Proposal status, five algorithms, no invented results |
 
 ## Assembly rules
